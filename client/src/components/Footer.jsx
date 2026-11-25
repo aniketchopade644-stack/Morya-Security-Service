@@ -42,7 +42,7 @@ const Footer = () => {
               <div className="p-2.5 bg-white rounded-lg border border-[#E2E8F0]">
                 <p className="text-[#64748B] text-[11px]">{isMarathi ? 'संस्थापक' : 'Founder'}</p>
                 <p className="text-[#142B4A] font-bold text-sm">
-                  {isMarathi ? 'प्रा. अजय कदम' : 'Prof. Ajay Kadam'}
+                  {isMarathi ? 'अजय कदम' : 'Ajay Kadam'}
                 </p>
                 <a href="tel:8766895605" className="flex items-center text-[#142B4A] hover:text-[#F2A541] font-medium mt-1">
                   <Phone className="w-3 h-3 mr-1 text-[#F2A541]" /> 8766895605

@@ -1,15 +1,31 @@
-import React from 'react';
-import { Outlet, NavLink, useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Outlet, NavLink, useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import Footer from '../components/Footer';
 import NotificationBell from '../components/NotificationBell';
-import { LayoutDashboard, ShieldPlus, FileText, Receipt, CreditCard, Bell, User, LogOut, Globe } from 'lucide-react';
+import { 
+  LayoutDashboard, 
+  ShieldPlus, 
+  FileText, 
+  Receipt, 
+  CreditCard, 
+  Bell, 
+  User, 
+  LogOut, 
+  Globe, 
+  Menu, 
+  X,
+  Phone,
+  Shield
+} from 'lucide-react';
 
 const UserLayout = () => {
   const { t, i18n } = useTranslation();
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   const currentLang = i18n.resolvedLanguage || i18n.language || 'en';
   const isMarathi = currentLang.startsWith('mr');
 
@@ -24,7 +40,7 @@ const UserLayout = () => {
     navigate('/');
   };
 
-  // Defined here so t() is called fresh on every render/language change
+  // Nav items fresh on every render/language change
   const navItems = [
     { name: t('dashboard.welcome'),      path: '/dashboard',                icon: LayoutDashboard, end: true },
     { name: t('hero.ctaRequest'),         path: '/dashboard/requests/new',   icon: ShieldPlus, highlight: true },
@@ -37,33 +53,66 @@ const UserLayout = () => {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F3F6FA]">
+      
+      {/* Top Header Bar */}
+      <header className="sticky top-0 z-30 bg-white border-b border-[#E2E8F0] px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-2xs">
+        <div className="flex items-center space-x-3">
+          {/* Mobile hamburger toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-1.5 rounded-lg text-[#263445] hover:bg-[#F3F6FA] hover:text-[#142B4A] transition-colors"
+            aria-label="Toggle navigation menu"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+
+          <Link to="/" className="flex items-center space-x-2">
+            <img
+              src="/morya-logo.png"
+              alt="Morya Security Services"
+              className="h-8 sm:h-9 w-auto object-contain"
+            />
+            <span className="font-bold text-[#142B4A] text-xs sm:text-sm hidden sm:inline">
+              {isMarathi ? 'वापरकर्ता सुरक्षा पोर्टल' : 'User Security Portal'}
+            </span>
+          </Link>
+        </div>
+
+        <div className="flex items-center space-x-2 sm:space-x-3">
+          {/* Top Header Language Switcher */}
+          <button
+            onClick={toggleLanguage}
+            type="button"
+            className="flex items-center space-x-1.5 px-3 py-1.5 text-xs font-semibold text-[#263445] bg-[#F3F6FA] border border-[#E2E8F0] rounded-lg hover:bg-slate-200 transition-colors"
+            title={isMarathi ? 'Switch to English' : 'मराठी भाषेत बदला'}
+          >
+            <Globe className="w-3.5 h-3.5 text-[#F2A541]" />
+            <span>{isMarathi ? 'English' : 'मराठी'}</span>
+          </button>
+
+          <NotificationBell />
+        </div>
+      </header>
+
       <div className="flex flex-1 flex-col md:flex-row">
 
         {/* Sidebar */}
-        <aside className="w-full md:w-60 bg-white border-r border-[#E2E8F0] shrink-0 p-4 space-y-4">
-
-          {/* Logo */}
-          <div className="flex items-center justify-center pb-3 border-b border-slate-100">
-            <img
-              src="/morya-logo.png"
-              alt="Morya Security Services logo"
-              className="h-10 w-auto object-contain"
-            />
-          </div>
+        <aside className={`${mobileMenuOpen ? 'block' : 'hidden'} md:block w-full md:w-64 bg-white border-r border-[#E2E8F0] shrink-0 p-4 space-y-4`}>
 
           {/* User info */}
-          <div className="flex items-center space-x-2.5 p-3 bg-[#F3F6FA] rounded-xl border border-[#E2E8F0]">
-            <div className="w-9 h-9 rounded-full bg-[#142B4A] text-white flex items-center justify-center text-xs font-bold shrink-0 shadow-xs">
+          <div className="flex items-center space-x-3 p-3 bg-[#F3F6FA] rounded-xl border border-[#E2E8F0]">
+            <div className="w-9 h-9 rounded-full bg-[#142B4A] text-white flex items-center justify-center text-xs font-bold shrink-0 shadow-2xs">
               {user?.name?.charAt(0) || 'U'}
             </div>
-            <div className="overflow-hidden">
-              <p className="text-xs font-bold text-[#263445] truncate">{user?.name}</p>
-              <p className="text-[11px] text-[#64748B] truncate">{user?.mobile}</p>
+            <div className="overflow-hidden flex-1">
+              <p className="text-xs font-bold text-[#142B4A] truncate">{user?.name}</p>
+              <p className="text-[11px] text-[#64748B] truncate">{user?.mobile || user?.email}</p>
             </div>
           </div>
 
           {/* Nav */}
-          <nav className="space-y-1.5">
+          <nav className="space-y-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               return (
@@ -71,18 +120,19 @@ const UserLayout = () => {
                   key={item.path}
                   to={item.path}
                   end={item.end}
+                  onClick={() => setMobileMenuOpen(false)}
                   className={({ isActive }) =>
-                    `flex items-center px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all ${
+                    `flex items-center px-3.5 py-2.5 rounded-lg text-sm transition-all ${
                       isActive
-                        ? 'bg-[#142B4A] text-white shadow-xs font-semibold'
+                        ? 'bg-[#142B4A] text-white shadow-2xs font-semibold'
                         : item.highlight
                         ? 'text-[#142B4A] bg-[#fef6ec] border border-[#F2A541]/40 font-bold hover:bg-[#fdebd3]'
-                        : 'text-[#263445] hover:bg-[#F3F6FA] hover:text-[#142B4A]'
+                        : 'text-[#263445] hover:bg-[#F3F6FA] hover:text-[#142B4A] font-medium'
                     }`
                   }
                 >
                   <Icon className={`w-4 h-4 mr-2.5 shrink-0 ${item.highlight ? 'text-[#F2A541]' : ''}`} />
-                  <span>{item.name}</span>
+                  <span className="truncate">{item.name}</span>
                 </NavLink>
               );
             })}
@@ -98,45 +148,26 @@ const UserLayout = () => {
             </div>
           </nav>
 
-          {/* Help */}
-          <div className="p-3 bg-[#F3F6FA] rounded-xl border border-[#E2E8F0] text-xs text-[#64748B] space-y-1">
-            <p className="font-bold text-[#142B4A]">{t('common.help')}:</p>
-            <p className="text-[#263445] font-medium">8766895605 ({t('common.founder')})</p>
-            <p className="text-[#263445] font-medium">9511296374 ({t('common.incharge')})</p>
+          {/* Help Contact */}
+          <div className="p-3.5 bg-[#F3F6FA] rounded-xl border border-[#E2E8F0] text-xs text-[#64748B] space-y-1.5">
+            <div className="flex items-center space-x-1.5 font-bold text-[#142B4A]">
+              <Phone className="w-3.5 h-3.5 text-[#F2A541]" />
+              <span>{t('common.help')}:</span>
+            </div>
+            <p className="text-[#263445] font-medium pl-5">8766895605 ({t('common.founder')})</p>
+            <p className="text-[#263445] font-medium pl-5">9511296374 ({t('common.incharge')})</p>
           </div>
         </aside>
 
-        {/* Main Content with Top Header Bar containing Header Language Switcher */}
+        {/* Main Content Area */}
         <div className="flex-1 flex flex-col min-w-0">
-          <header className="sticky top-0 z-30 bg-white border-b border-[#E2E8F0] px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-2xs">
-            <div className="flex items-center space-x-2">
-              <span className="font-bold text-[#142B4A] text-xs sm:text-sm">
-                {isMarathi ? 'वापरकर्ता सुरक्षा पोर्टल' : 'User Security Portal'}
-              </span>
-            </div>
-
-            <div className="flex items-center space-x-3">
-              {/* Top-Right Header Language Switcher */}
-              <button
-                onClick={toggleLanguage}
-                type="button"
-                className="flex items-center space-x-1.5 px-3 py-1.5 text-xs font-semibold text-[#263445] bg-[#F3F6FA] border border-[#E2E8F0] rounded-md hover:bg-slate-200 transition-colors"
-                title={isMarathi ? 'Switch to English' : 'मराठी भाषेत बदला'}
-              >
-                <Globe className="w-3.5 h-3.5 text-[#F2A541]" />
-                <span>{isMarathi ? 'English' : 'मराठी'}</span>
-              </button>
-
-              <NotificationBell />
-            </div>
-          </header>
-
           <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-x-hidden bg-[#F3F6FA]">
             <Outlet />
           </main>
         </div>
 
       </div>
+
       <Footer />
     </div>
   );

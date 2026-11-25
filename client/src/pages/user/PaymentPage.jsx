@@ -184,20 +184,20 @@ const PaymentPage = () => {
       <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-md overflow-hidden">
         
         {/* Header */}
-        <div className="p-6 sm:p-8 bg-gradient-to-r from-purple-950 via-slate-900 to-slate-900 text-white flex items-center justify-between">
+        <div className="p-6 sm:p-8 bg-[#142B4A] text-white flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-[11px] uppercase tracking-wider text-purple-300 font-bold flex items-center gap-1.5">
+            <span className="text-[11px] uppercase tracking-wider text-[#F2A541] font-bold flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
               {isMarathi ? 'थेट UPI पेमेंट • सुरक्षित ऑनलाइन पेमेंट' : 'Direct UPI Payment • Secure Online Payment'}
             </span>
-            <h1 className="text-2xl font-black">
+            <h1 className="text-2xl font-black text-white">
               {isMarathi ? 'पेमेंट पूर्ण करा' : 'Complete Your Payment'}
             </h1>
             <p className="text-xs text-slate-300">
               {isMarathi ? 'मोर्या सिक्युरिटी सर्व्हिसेस' : 'Morya Security Services – Digital Security Platform'}
             </p>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-purple-900/60 border border-purple-700/60 flex items-center justify-center text-purple-200">
+          <div className="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-[#F2A541]">
             <QrCode className="w-6 h-6" />
           </div>
         </div>
@@ -323,20 +323,6 @@ const PaymentPage = () => {
                 </span>
               </div>
 
-              <div className="flex justify-between text-slate-600 py-1">
-                <span>{isMarathi ? 'अतिरिक्त रसद व व्यवस्था:' : 'Additional Charges:'}</span>
-                <span className="font-semibold text-slate-900">
-                  ₹{(est.additionalCharges || 0).toLocaleString('en-IN')}
-                </span>
-              </div>
-
-              <div className="flex justify-between text-slate-600 py-1">
-                <span>{isMarathi ? 'कर / GST:' : 'Tax / GST:'}</span>
-                <span className="font-semibold text-slate-900">
-                  ₹{(est.tax || 0).toLocaleString('en-IN')}
-                </span>
-              </div>
-
               {(est.discount > 0) && (
                 <div className="flex justify-between text-emerald-700 font-medium py-1">
                   <span>{isMarathi ? 'सूट (Discount):' : 'Discount:'}</span>
@@ -449,36 +435,36 @@ const PaymentPage = () => {
                 <div className="space-y-4 text-xs">
                   
                   {/* Recipient Verification Details */}
-                  <div className="bg-purple-50/70 border border-purple-200 rounded-xl p-4 space-y-2">
-                    <h3 className="font-bold text-purple-950 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
-                      <ShieldCheck className="w-4 h-4 text-purple-700" />
+                  <div className="bg-[#F3F6FA] border border-[#E2E8F0] rounded-xl p-4 space-y-2">
+                    <h3 className="font-bold text-[#142B4A] uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                      <ShieldCheck className="w-4 h-4 text-[#F2A541]" />
                       {isMarathi ? 'प्राप्तकर्ता तपशील (पडताळणी करा)' : 'Verified Recipient Details'}
                     </h3>
                     
-                    <div className="space-y-1.5 text-slate-700">
+                    <div className="space-y-1.5 text-[#263445]">
                       <p>
-                        <span className="text-slate-500">{isMarathi ? 'व्यवसाय / प्राप्तकर्ता नाव:' : 'Beneficiary Name:'}</span>{' '}
-                        <strong className="text-slate-900 font-bold text-sm block sm:inline">{recipient.name}</strong>
+                        <span className="text-[#64748B]">{isMarathi ? 'व्यवसाय / प्राप्तकर्ता नाव:' : 'Beneficiary Name:'}</span>{' '}
+                        <strong className="text-[#142B4A] font-bold text-sm block sm:inline">{recipient.name}</strong>
                       </p>
                       <p>
-                        <span className="text-slate-500">{isMarathi ? 'हेल्पलाईन संपर्क:' : 'Support Contact:'}</span>{' '}
-                        <strong className="text-slate-900">{recipient.mobile}</strong>
+                        <span className="text-[#64748B]">{isMarathi ? 'हेल्पलाईन संपर्क:' : 'Support Contact:'}</span>{' '}
+                        <strong className="text-[#263445]">{recipient.mobile}</strong>
                       </p>
                       <p className="flex items-center justify-between">
                         <span>
-                          <span className="text-slate-500">UPI ID / VPA:</span>{' '}
-                          <strong className="font-mono text-purple-900">{recipient.vpa}</strong>
+                          <span className="text-[#64748B]">UPI ID / VPA:</span>{' '}
+                          <strong className="font-mono text-[#142B4A] font-bold">{recipient.vpa}</strong>
                         </span>
                         <button
                           type="button"
                           onClick={() => handleCopyVpa(recipient.vpa)}
-                          className="px-2 py-0.5 text-[10px] font-bold bg-white text-purple-800 border border-purple-300 rounded hover:bg-purple-100 flex items-center gap-1"
+                          className="px-2 py-0.5 text-[10px] font-bold bg-white text-[#142B4A] border border-[#E2E8F0] rounded hover:bg-[#F3F6FA] flex items-center gap-1 shadow-2xs"
                         >
                           {copiedVpa ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
                           {copiedVpa ? (isMarathi ? 'कॉपी झाले' : 'Copied') : (isMarathi ? 'कॉपी करा' : 'Copy')}
                         </button>
                       </p>
-                      <p className="text-[10px] text-slate-500">
+                      <p className="text-[10px] text-[#64748B]">
                         {isMarathi ? 'सेवा कार्यक्षेत्र:' : 'Operational Region:'} {recipient.region}
                       </p>
                     </div>

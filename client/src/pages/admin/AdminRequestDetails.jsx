@@ -37,13 +37,11 @@ const AdminRequestDetails = () => {
   const [adminNotes, setAdminNotes] = useState('');
   const [rejectionReason, setRejectionReason] = useState('');
 
-  // Estimate Creator form state (clean initial state, dynamic calculation)
+  // Estimate Creator form state (Simplified 4-field state, dynamic calculation)
   const [estimateForm, setEstimateForm] = useState({
     securityCharges: '',
     durationCharges: '',
     transportationCharges: '',
-    additionalCharges: '',
-    tax: '',
     discount: '',
     validDays: 7,
     notes: 'Official security service quote based on requisition specifications.'
@@ -51,7 +49,7 @@ const AdminRequestDetails = () => {
 
   const parseCharge = (val) => {
     if (val === '' || val === null || val === undefined) return 0;
-    const n = parseFloat(val);
+    const n = Number(val);
     return isNaN(n) || n < 0 ? 0 : n;
   };
 
@@ -60,7 +58,7 @@ const AdminRequestDetails = () => {
       setEstimateForm((prev) => ({ ...prev, [field]: '' }));
       return;
     }
-    const num = parseFloat(rawValue);
+    const num = Number(rawValue);
     if (!isNaN(num) && num < 0) {
       setEstimateForm((prev) => ({ ...prev, [field]: '0' }));
       return;
@@ -72,13 +70,11 @@ const AdminRequestDetails = () => {
   const security = parseCharge(estimateForm.securityCharges);
   const duration = parseCharge(estimateForm.durationCharges);
   const transportation = parseCharge(estimateForm.transportationCharges);
-  const additional = parseCharge(estimateForm.additionalCharges);
-  const tax = parseCharge(estimateForm.tax);
   const discount = parseCharge(estimateForm.discount);
 
   // Authoritative real-time calculation:
-  // Total = Security Charges + Duration Charges + Transportation Charges + Additional Charges + Tax/GST - Discount
-  const calculatedTotal = Math.max(0, security + duration + transportation + additional + tax - discount);
+  // Final Estimate = Security Personnel Charges + Duration / Shift Charges + Transportation Charges - Applicable Discount
+  const calculatedTotal = Math.max(0, security + duration + transportation - discount);
 
   const fetchDetails = async () => {
     try {
@@ -94,12 +90,10 @@ const AdminRequestDetails = () => {
         // If an estimate already exists for this request, populate the form with its existing charges
         if (r.estimate && typeof r.estimate === 'object') {
           setEstimateForm({
-            securityCharges: r.estimate.securityCharges ?? '',
-            durationCharges: r.estimate.durationCharges ?? '',
-            transportationCharges: r.estimate.transportationCharges ?? '',
-            additionalCharges: r.estimate.additionalCharges ?? '',
-            tax: r.estimate.tax ?? '',
-            discount: r.estimate.discount ?? '',
+            securityCharges: r.estimate.securityCharges !== undefined && r.estimate.securityCharges !== null ? String(r.estimate.securityCharges) : '',
+            durationCharges: r.estimate.durationCharges !== undefined && r.estimate.durationCharges !== null ? String(r.estimate.durationCharges) : '',
+            transportationCharges: r.estimate.transportationCharges !== undefined && r.estimate.transportationCharges !== null ? String(r.estimate.transportationCharges) : '',
+            discount: r.estimate.discount !== undefined && r.estimate.discount !== null ? String(r.estimate.discount) : '',
             validDays: 7,
             notes: r.estimate.notes || 'Official security service quote based on requisition specifications.'
           });
@@ -110,17 +104,32 @@ const AdminRequestDetails = () => {
               const e = estRes.data.estimate;
               setRequest((prev) => (prev ? { ...prev, estimate: e } : prev));
               setEstimateForm({
-                securityCharges: e.securityCharges ?? '',
-                durationCharges: e.durationCharges ?? '',
-                transportationCharges: e.transportationCharges ?? '',
-                additionalCharges: e.additionalCharges ?? '',
-                tax: e.tax ?? '',
-                discount: e.discount ?? '',
+                securityCharges: e.securityCharges !== undefined && e.securityCharges !== null ? String(e.securityCharges) : '',
+                durationCharges: e.durationCharges !== undefined && e.durationCharges !== null ? String(e.durationCharges) : '',
+                transportationCharges: e.transportationCharges !== undefined && e.transportationCharges !== null ? String(e.transportationCharges) : '',
+                discount: e.discount !== undefined && e.discount !== null ? String(e.discount) : '',
                 validDays: 7,
                 notes: e.notes || 'Official security service quote based on requisition specifications.'
               });
             }
-          } catch (err) {}
+          } catch (_) {}
+        } else {
+          // Direct fallback by request ID to prevent unpopulated/stale state
+          try {
+            const estRes = await estimateService.getById(r._id);
+            if (estRes.data?.success && estRes.data.estimate) {
+              const e = estRes.data.estimate;
+              setRequest((prev) => (prev ? { ...prev, estimate: e } : prev));
+              setEstimateForm({
+                securityCharges: e.securityCharges !== undefined && e.securityCharges !== null ? String(e.securityCharges) : '',
+                durationCharges: e.durationCharges !== undefined && e.durationCharges !== null ? String(e.durationCharges) : '',
+                transportationCharges: e.transportationCharges !== undefined && e.transportationCharges !== null ? String(e.transportationCharges) : '',
+                discount: e.discount !== undefined && e.discount !== null ? String(e.discount) : '',
+                validDays: 7,
+                notes: e.notes || 'Official security service quote based on requisition specifications.'
+              });
+            }
+          } catch (_) {}
         }
       }
     } catch (err) {
@@ -173,9 +182,8 @@ const AdminRequestDetails = () => {
         securityCharges: security,
         durationCharges: duration,
         transportationCharges: transportation,
-        additionalCharges: additional,
-        tax: tax,
         discount: discount,
+        total: calculatedTotal,
         validUntil,
         notes: estimateForm.notes
       });
@@ -186,12 +194,10 @@ const AdminRequestDetails = () => {
           setRequest((prev) => (prev ? { ...prev, estimate: updatedEst, status: 'QUOTATION_SENT' } : prev));
           setEstimateForm((prev) => ({
             ...prev,
-            securityCharges: updatedEst.securityCharges ?? '',
-            durationCharges: updatedEst.durationCharges ?? '',
-            transportationCharges: updatedEst.transportationCharges ?? '',
-            additionalCharges: updatedEst.additionalCharges ?? '',
-            tax: updatedEst.tax ?? '',
-            discount: updatedEst.discount ?? '',
+            securityCharges: updatedEst.securityCharges !== undefined && updatedEst.securityCharges !== null ? String(updatedEst.securityCharges) : '',
+            durationCharges: updatedEst.durationCharges !== undefined && updatedEst.durationCharges !== null ? String(updatedEst.durationCharges) : '',
+            transportationCharges: updatedEst.transportationCharges !== undefined && updatedEst.transportationCharges !== null ? String(updatedEst.transportationCharges) : '',
+            discount: updatedEst.discount !== undefined && updatedEst.discount !== null ? String(updatedEst.discount) : '',
             notes: updatedEst.notes || prev.notes
           }));
         }
@@ -204,7 +210,29 @@ const AdminRequestDetails = () => {
                 ? `सेवा अंदाजपत्रक ${res.data.estimate.estimateId} तयार करून पाठवले (एकूण: ₹${res.data.estimate.total?.toLocaleString('en-IN')}).`
                 : `Service Estimate ${res.data.estimate.estimateId} created and sent to user (Total: ₹${res.data.estimate.total?.toLocaleString('en-IN')}).`)
         );
-        await fetchDetails();
+        // Refresh activity logs and update request (with latest estimate reference),
+        // but do NOT overwrite estimateForm — the saved values are already applied above
+        try {
+          const detailRes = await adminService.getRequestById(id);
+          if (detailRes.data?.success) {
+            if (detailRes.data.activities) {
+              setActivities(detailRes.data.activities);
+            }
+            // Update request state so estimateId badge reflects the saved estimate correctly
+            // Use functional form to avoid closure-stale-state issues; never touch estimateForm here
+            if (detailRes.data.request) {
+              setRequest((prev) => {
+                if (!prev) return detailRes.data.request;
+                // Preserve the estimate object we already set from res.data.estimate
+                // only update non-estimate fields from the background refresh
+                return {
+                  ...detailRes.data.request,
+                  estimate: prev.estimate
+                };
+              });
+            }
+          }
+        } catch (_) {}
       }
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to generate estimate.');
@@ -249,7 +277,7 @@ const AdminRequestDetails = () => {
 
       {/* Notifications banner */}
       {successMsg && (
-        <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 flex items-center space-x-2">
+        <div key={successMsg} className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 flex items-center space-x-2">
           <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
           <span>{successMsg}</span>
         </div>
@@ -430,7 +458,10 @@ const AdminRequestDetails = () => {
                     : (isMarathi ? 'सेवा अंदाजपत्रक तयार करा / पाठवा' : 'Create / Send Service Estimate')}
                 </h3>
               </div>
-              <span className="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-200 shadow-2xs">
+              <span
+                key={`est-badge-${request.estimate?.estimateId || 'new'}-${calculatedTotal}`}
+                className="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-200 shadow-2xs"
+              >
                 {request.estimate 
                   ? `${isMarathi ? 'सध्याचे अंदाजपत्रक:' : 'Current:'} ${request.estimate.estimateId} (₹${calculatedTotal.toLocaleString('en-IN')})`
                   : `${isMarathi ? 'थेट एकूण:' : 'Live Total:'} ₹${calculatedTotal.toLocaleString('en-IN')}`}
@@ -444,33 +475,31 @@ const AdminRequestDetails = () => {
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                   <span>{isMarathi ? 'सध्या लागू असलेले शुल्क तपशील (थेट अपडेट)' : 'Currently Active Estimate Breakdown (Live)'}</span>
                 </div>
-                <span className="text-[11px] font-mono text-indigo-700 font-bold">
+                <span key={`est-id-${request.estimate?.estimateId || 'new'}`} className="text-[11px] font-mono text-indigo-700 font-bold">
                   {request.estimate ? request.estimate.estimateId : (isMarathi ? 'नवीन अंदाजपत्रक' : 'New Estimate')}
                 </span>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] text-slate-600">
-                <div>{isMarathi ? 'जवान शुल्क:' : 'Security:'} <strong className="text-slate-900">₹{security.toLocaleString('en-IN')}</strong></div>
-                <div>{isMarathi ? 'कालावधी:' : 'Duration:'} <strong className="text-slate-900">₹{duration.toLocaleString('en-IN')}</strong></div>
-                <div>{isMarathi ? 'वाहतूक:' : 'Transport:'} <strong className="text-slate-900">₹{transportation.toLocaleString('en-IN')}</strong></div>
-                <div>{isMarathi ? 'अतिरिक्त:' : 'Additional:'} <strong className="text-slate-900">₹{additional.toLocaleString('en-IN')}</strong></div>
-                <div>{isMarathi ? 'कर / GST:' : 'Tax / GST:'} <strong className="text-slate-900">₹{tax.toLocaleString('en-IN')}</strong></div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-slate-600">
+                <div>{isMarathi ? 'जवान शुल्क:' : 'Security:'} <strong key={`sec-${security}`} className="text-slate-900">₹{security.toLocaleString('en-IN')}</strong></div>
+                <div>{isMarathi ? 'कालावधी:' : 'Duration:'} <strong key={`dur-${duration}`} className="text-slate-900">₹{duration.toLocaleString('en-IN')}</strong></div>
+                <div>{isMarathi ? 'वाहतूक:' : 'Transport:'} <strong key={`trans-${transportation}`} className="text-slate-900">₹{transportation.toLocaleString('en-IN')}</strong></div>
                 <div>
                   {isMarathi ? 'सवलत:' : 'Discount:'}{' '}
-                  <strong className={discount > 0 ? 'text-emerald-700' : 'text-slate-900'}>
+                  <strong key={`disc-${discount}`} className={discount > 0 ? 'text-emerald-700' : 'text-slate-900'}>
                     {discount > 0 ? `(-) ₹${discount.toLocaleString('en-IN')}` : '₹0'}
                   </strong>
                 </div>
               </div>
               <div className="flex justify-between items-center pt-1.5 border-t border-slate-200 text-xs font-bold text-slate-900">
                 <span>{isMarathi ? 'अंदाजपत्रक एकूण रक्कम:' : 'Active Total Amount:'}</span>
-                <span className="text-sm font-black text-indigo-900">₹{calculatedTotal.toLocaleString('en-IN')}</span>
+                <span key={`active-total-${calculatedTotal}`} className="text-sm font-black text-indigo-900">₹{calculatedTotal.toLocaleString('en-IN')}</span>
               </div>
             </div>
 
             <p className="text-xs text-slate-500">
               {isMarathi
-                ? 'खालील प्रत्येक रकान्यात रक्कम भरा. भरलेली प्रत्येक रक्कम सर्व शुल्कांमध्ये थेट बेरीज होऊन अचूक एकूण रक्कम तात्काळ दिसेल.'
-                : 'Enter values for each charge below. Every value entered is dynamically added into all charges, matching the exact estimate total in real time.'}
+                ? 'खालील प्रत्येक रकान्यात रक्कम भरा. भरलेली रक्कम थेट बेरीज होऊन अचूक एकूण रक्कम तात्काळ दिसेल.'
+                : 'Enter values for each charge below. Every value entered is dynamically calculated, updating the exact estimate total immediately in real time.'}
             </p>
 
             <form onSubmit={handleCreateEstimate} className="space-y-4 text-xs">
@@ -487,7 +516,6 @@ const AdminRequestDetails = () => {
                     placeholder="0"
                     value={estimateForm.securityCharges}
                     onChange={(e) => handleChargeChange('securityCharges', e.target.value)}
-                    onInput={(e) => handleChargeChange('securityCharges', e.target.value)}
                     className="w-full p-2 rounded-lg border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-indigo-600 focus:outline-none"
                   />
                 </div>
@@ -503,7 +531,6 @@ const AdminRequestDetails = () => {
                     placeholder="0"
                     value={estimateForm.durationCharges}
                     onChange={(e) => handleChargeChange('durationCharges', e.target.value)}
-                    onInput={(e) => handleChargeChange('durationCharges', e.target.value)}
                     className="w-full p-2 rounded-lg border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-indigo-600 focus:outline-none"
                   />
                 </div>
@@ -519,46 +546,13 @@ const AdminRequestDetails = () => {
                     placeholder="0"
                     value={estimateForm.transportationCharges}
                     onChange={(e) => handleChargeChange('transportationCharges', e.target.value)}
-                    onInput={(e) => handleChargeChange('transportationCharges', e.target.value)}
                     className="w-full p-2 rounded-lg border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-indigo-600 focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label className="block font-semibold text-slate-700 mb-1">
-                    {isMarathi ? 'अतिरिक्त / लॉजिस्टिक शुल्क (₹)' : 'Additional / Logistics Charges (₹)'}
-                  </label>
-                  <input
-                    type="number"
-                    min={0}
-                    step="any"
-                    placeholder="0"
-                    value={estimateForm.additionalCharges}
-                    onChange={(e) => handleChargeChange('additionalCharges', e.target.value)}
-                    onInput={(e) => handleChargeChange('additionalCharges', e.target.value)}
-                    className="w-full p-2 rounded-lg border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-indigo-600 focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-semibold text-slate-700 mb-1">
-                    {isMarathi ? 'कर / जीएसटी (₹)' : 'Tax / GST (₹)'}
-                  </label>
-                  <input
-                    type="number"
-                    min={0}
-                    step="any"
-                    placeholder="0"
-                    value={estimateForm.tax}
-                    onChange={(e) => handleChargeChange('tax', e.target.value)}
-                    onInput={(e) => handleChargeChange('tax', e.target.value)}
-                    className="w-full p-2 rounded-lg border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-indigo-600 focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-semibold text-slate-700 mb-1">
-                    {isMarathi ? 'सवलत (₹)' : 'Discount (₹)'}
+                    {isMarathi ? 'सवलत (₹) (-)' : 'Applicable Discount (₹) (-)'}
                   </label>
                   <input
                     type="number"
@@ -567,7 +561,6 @@ const AdminRequestDetails = () => {
                     placeholder="0"
                     value={estimateForm.discount}
                     onChange={(e) => handleChargeChange('discount', e.target.value)}
-                    onInput={(e) => handleChargeChange('discount', e.target.value)}
                     className="w-full p-2 rounded-lg border border-slate-300 text-sm font-bold text-emerald-700 focus:ring-2 focus:ring-indigo-600 focus:outline-none"
                   />
                 </div>
@@ -577,13 +570,13 @@ const AdminRequestDetails = () => {
               <div className="p-4 bg-indigo-50 border border-indigo-200 rounded-xl flex items-center justify-between">
                 <div>
                   <span className="text-[11px] font-bold text-indigo-900 uppercase block">
-                    {isMarathi ? 'अंदाजपत्रक एकूण अंतिम रक्कम (सर्व शुल्कांची बेरीज)' : 'Estimate Total (Sum of All Charges)'}
+                    {isMarathi ? 'अंदाजपत्रक अंतिम एकूण रक्कम' : 'Final Service Estimate Total'}
                   </span>
                   <span className="text-[10px] text-indigo-700">
-                    {isMarathi ? 'जवान शुल्क + कालावधी + वाहतूक + अतिरिक्त + कर - सवलत' : 'Security + Duration + Transport + Additional + Tax - Discount'}
+                    {isMarathi ? 'जवान शुल्क + कालावधी / पाळी + वाहतूक - सवलत' : 'Security Personnel + Duration / Shift + Transportation - Discount'}
                   </span>
                 </div>
-                <span className="text-2xl font-black text-indigo-950">
+                <span key={`final-total-${calculatedTotal}`} className="text-2xl font-black text-indigo-950">
                   ₹{calculatedTotal.toLocaleString('en-IN')}
                 </span>
               </div>
@@ -620,7 +613,9 @@ const AdminRequestDetails = () => {
                 className="w-full py-3 bg-indigo-700 hover:bg-indigo-600 text-white font-bold rounded-lg shadow text-xs transition-colors flex items-center justify-center space-x-1.5 disabled:opacity-70"
               >
                 <Send className="w-3.5 h-3.5" />
-                <span>{estimateLoading ? (isMarathi ? 'तयार करून पाठवले जात आहे...' : 'Generating & Sending...') : (isMarathi ? `अधिकृत अंदाजपत्रक पाठवा (₹${calculatedTotal.toLocaleString('en-IN')})` : `Send Official Estimate (₹${calculatedTotal.toLocaleString('en-IN')})`)}</span>
+                <span key={`send-btn-${estimateLoading}-${calculatedTotal}`}>
+                  {estimateLoading ? (isMarathi ? 'तयार करून पाठवले जात आहे...' : 'Generating & Sending...') : (isMarathi ? `अधिकृत अंदाजपत्रक पाठवा (₹${calculatedTotal.toLocaleString('en-IN')})` : `Send Official Estimate (₹${calculatedTotal.toLocaleString('en-IN')})`)}
+                </span>
               </button>
             </form>
           </div>
@@ -679,7 +674,7 @@ const AdminRequestDetails = () => {
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-1">
                 <div className="flex justify-between font-bold">
                   <span>{isMarathi ? 'अंदाजपत्रक स्थिती:' : 'Estimate Status:'}</span>
-                  <span className={request.estimate.status === 'ACCEPTED' ? 'text-emerald-700' : request.estimate.status === 'REJECTED' ? 'text-red-700' : 'text-slate-700'}>
+                  <span key={`est-status-${request.estimate.status}`} className={request.estimate.status === 'ACCEPTED' ? 'text-emerald-700' : request.estimate.status === 'REJECTED' ? 'text-red-700' : 'text-slate-700'}>
                     {request.estimate.status}
                   </span>
                 </div>

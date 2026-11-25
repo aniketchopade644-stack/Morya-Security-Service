@@ -163,7 +163,7 @@ const Login = () => {
                   setResetSuccess('');
                   setForgotModalOpen(true);
                 }}
-                className="text-[11px] font-bold text-[#F2A541] hover:underline"
+                className="text-[11px] font-bold text-[#2457A7] hover:text-[#142B4A] hover:underline"
               >
                 {isMarathi ? 'पासवर्ड विसरलात?' : 'Forgot Password?'}
               </button>
@@ -189,9 +189,9 @@ const Login = () => {
           </button>
         </form>
 
-        <div className="text-center pt-2 border-t border-slate-100 text-xs text-[#64748B]">
+        <div className="text-center pt-2 border-t border-[#E2E8F0] text-xs text-[#64748B]">
           <span>{isMarathi ? 'खाते नाही?' : "Don't have an account?"} </span>
-          <Link to="/register" className="font-bold text-[#F2A541] hover:underline">
+          <Link to="/register" className="font-bold text-[#2457A7] hover:text-[#142B4A] hover:underline">
             {isMarathi ? 'येथे मोफत नोंदणी करा' : 'Register Here'}
           </Link>
         </div>

@@ -21,27 +21,27 @@ const PaymentSuccess = () => {
 
   return (
     <div className="max-w-2xl mx-auto py-10 px-4">
-      <div className="bg-white rounded-2xl border border-emerald-200 p-8 sm:p-10 shadow-xl text-center space-y-6">
+      <div className="bg-white rounded-2xl border border-[#E2E8F0] p-8 sm:p-10 shadow-sm text-center space-y-6">
         
         {/* Success Icon */}
-        <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto text-emerald-600 shadow-inner">
+        <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto text-emerald-600 border border-emerald-200 shadow-inner">
           <ShieldCheck className="w-12 h-12" />
         </div>
 
         <div className="space-y-2">
-          <span className="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-black uppercase tracking-wider border border-emerald-200">
+          <span className="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold uppercase tracking-wider border border-emerald-200">
             Backend Verified & Secured
           </span>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#142B4A]">
             Payment Successful
           </h1>
-          <p className="text-xs text-slate-600 max-w-md mx-auto">
+          <p className="text-xs text-[#64748B] max-w-md mx-auto">
             Your transaction has been cryptographically verified by the server. Security personnel allocation is officially confirmed.
           </p>
         </div>
 
         {/* Verification Summary Card */}
-        <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 text-left text-xs space-y-3.5">
+        <div className="bg-[#F3F6FA] border border-[#E2E8F0] rounded-xl p-5 text-left text-xs space-y-3.5">
           
           {/* 1. Request ID */}
           <div className="flex justify-between items-center border-b border-slate-200 pb-2.5">
@@ -95,7 +95,7 @@ const PaymentSuccess = () => {
 
         </div>
 
-        <div className="p-3 bg-brand-50/70 border border-brand-200 rounded-lg text-[11px] text-brand-900 font-medium">
+        <div className="p-3 bg-[#F3F6FA] border border-[#E2E8F0] rounded-xl text-[11px] text-[#142B4A] font-medium">
           {isMarathi
             ? 'मोर्या सिक्युरिटी सर्व्हिसेसने आपल्या सुरक्षा दिनांकांसाठी अधिकृत तयारी निश्चित केली आहे.'
             : 'Morya Security Services has officially allocated readiness for your requested security dates. Notifications have been dispatched.'}
@@ -108,10 +108,10 @@ const PaymentSuccess = () => {
           {request?._id && (
             <Link
               to={`/dashboard/requests/${request._id}`}
-              className="w-full sm:w-auto px-5 py-3 bg-brand-900 hover:bg-brand-800 text-white font-bold text-xs rounded-xl shadow transition-colors flex items-center justify-center space-x-1.5"
+              className="w-full sm:w-auto px-5 py-3 bg-[#142B4A] hover:bg-[#2457A7] text-white font-bold text-xs rounded-xl shadow-xs transition-colors flex items-center justify-center space-x-1.5"
             >
               <FileText className="w-4 h-4" />
-              <span>View Booking</span>
+              <span>{isMarathi ? 'बुकिंग पहा' : 'View Booking'}</span>
             </Link>
           )}
 
@@ -119,20 +119,20 @@ const PaymentSuccess = () => {
           {paymentRecordId && (
             <Link
               to={`/dashboard/receipt/${paymentRecordId}`}
-              className="w-full sm:w-auto px-5 py-3 bg-accent-600 hover:bg-accent-500 text-white font-bold text-xs rounded-xl shadow transition-colors flex items-center justify-center space-x-1.5"
+              className="w-full sm:w-auto px-5 py-3 bg-[#F2A541] hover:bg-[#e0922f] text-white font-bold text-xs rounded-xl shadow-xs transition-colors flex items-center justify-center space-x-1.5"
             >
               <Receipt className="w-4 h-4" />
-              <span>View Receipt</span>
+              <span>{isMarathi ? 'पावती पहा' : 'View Receipt'}</span>
             </Link>
           )}
 
           {/* Go to Dashboard */}
           <Link
             to="/dashboard"
-            className="w-full sm:w-auto px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl transition-colors flex items-center justify-center space-x-1.5"
+            className="w-full sm:w-auto px-5 py-3 bg-[#F3F6FA] hover:bg-slate-200 text-[#263445] font-bold text-xs rounded-xl border border-[#E2E8F0] transition-colors flex items-center justify-center space-x-1.5"
           >
-            <Home className="w-4 h-4" />
-            <span>Go to Dashboard</span>
+            <Home className="w-4 h-4 text-[#64748B]" />
+            <span>{isMarathi ? 'डॅशबोर्डवर जा' : 'Go to Dashboard'}</span>
           </Link>
 
         </div>

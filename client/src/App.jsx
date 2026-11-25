@@ -20,6 +20,7 @@ import Services from './pages/public/Services';
 import ServiceDetails from './pages/public/ServiceDetails';
 import HowItWorks from './pages/public/HowItWorks';
 import Contact from './pages/public/Contact';
+import Gallery from './pages/public/Gallery';
 import Login from './pages/public/Login';
 import Register from './pages/public/Register';
 import AdminLogin from './pages/public/AdminLogin';
@@ -151,6 +152,7 @@ function App() {
             <Route path="/services" element={<Services />} />
             <Route path="/services/:id" element={<ServiceDetails />} />
             <Route path="/how-it-works" element={<HowItWorks />} />
+            <Route path="/gallery" element={<Gallery />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />

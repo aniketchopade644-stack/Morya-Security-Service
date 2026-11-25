@@ -84,7 +84,7 @@ const Register = () => {
 
         <form onSubmit={handleSubmit} className="space-y-4 text-xs">
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">
+            <label className="block font-semibold text-[#263445] mb-1">
               {isMarathi ? 'पूर्ण नाव' : 'Full Name'} *
             </label>
             <input
@@ -93,13 +93,13 @@ const Register = () => {
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               placeholder="e.g. Ramesh Patil"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-brand-800 text-sm"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-[#142B4A] text-sm text-[#263445]"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-semibold text-slate-700 mb-1">
+              <label className="block font-semibold text-[#263445] mb-1">
                 {isMarathi ? 'मोबाईल क्रमांक' : 'Mobile Number (10 digits)'} *
               </label>
               <input
@@ -109,12 +109,12 @@ const Register = () => {
                 value={formData.mobile}
                 onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
                 placeholder="9876543210"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-brand-800 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-[#142B4A] text-sm text-[#263445]"
               />
             </div>
 
             <div>
-              <label className="block font-semibold text-slate-700 mb-1">
+              <label className="block font-semibold text-[#263445] mb-1">
                 {isMarathi ? 'ईमेल पत्ता' : 'Email Address'} *
               </label>
               <input
@@ -123,14 +123,14 @@ const Register = () => {
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="ramesh@example.com"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-brand-800 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-[#142B4A] text-sm text-[#263445]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-semibold text-slate-700 mb-1">
+              <label className="block font-semibold text-[#263445] mb-1">
                 {isMarathi ? 'पासवर्ड (किमान ६ अक्षरे)' : 'Password (min. 6 chars)'} *
               </label>
               <input
@@ -139,12 +139,12 @@ const Register = () => {
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                 placeholder="••••••••"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-brand-800 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-[#142B4A] text-sm text-[#263445]"
               />
             </div>
 
             <div>
-              <label className="block font-semibold text-slate-700 mb-1">
+              <label className="block font-semibold text-[#263445] mb-1">
                 {isMarathi ? 'पासवर्ड पुष्टी करा' : 'Confirm Password'} *
               </label>
               <input
@@ -153,13 +153,13 @@ const Register = () => {
                 value={formData.confirmPassword}
                 onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
                 placeholder="••••••••"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-brand-800 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-[#142B4A] text-sm text-[#263445]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">
+            <label className="block font-semibold text-[#263445] mb-1">
               {isMarathi ? 'पत्ता / गाव' : 'Your Address / Town'}
             </label>
             <input
@@ -167,7 +167,7 @@ const Register = () => {
               value={formData.address}
               onChange={(e) => setFormData({ ...formData, address: e.target.value })}
               placeholder="e.g. Pandharpur, Solapur"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-brand-800 text-sm"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-[#142B4A] text-sm text-[#263445]"
             />
           </div>
 
@@ -183,9 +183,9 @@ const Register = () => {
           </div>
         </form>
 
-        <div className="text-center pt-2 border-t border-slate-100 text-xs text-[#64748B]">
+        <div className="text-center pt-2 border-t border-[#E2E8F0] text-xs text-[#64748B]">
           <span>{isMarathi ? 'आधीच खाते आहे?' : 'Already have an account?'} </span>
-          <Link to="/login" className="font-bold text-[#F2A541] hover:underline">
+          <Link to="/login" className="font-bold text-[#2457A7] hover:text-[#142B4A] hover:underline">
             {isMarathi ? 'येथे लॉगिन करा' : 'Login Here'}
           </Link>
         </div>

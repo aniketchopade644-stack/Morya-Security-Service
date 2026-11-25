@@ -1,18 +1,28 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getMessaging, getToken, onMessage, isSupported } from 'firebase/messaging';
 import { notificationService } from '../services/api';
+import { FIREBASE_PUBLIC_CONFIG, FIREBASE_VAPID_KEY, isFirebasePublicConfigReady } from './firebaseConfig';
 
 let messagingInstance = null;
 let cachedConfig = null;
 let swRegistration = null;
 
 /**
- * Fetch Firebase config from environment variables or backend API
+ * Fetch Firebase config — priority order:
+ * 1. Static firebaseConfig.js (filled by developer — no env file needed)
+ * 2. Vite env variables (VITE_FIREBASE_* in client/.env)
+ * 3. Backend API fallback (/api/notifications/firebase-config)
  */
 export const getFirebaseConfig = async () => {
   if (cachedConfig) return cachedConfig;
 
-  // 1. Check Vite env variables
+  // 1. Static config file (highest priority — developer fills firebaseConfig.js)
+  if (isFirebasePublicConfigReady()) {
+    cachedConfig = { ...FIREBASE_PUBLIC_CONFIG, vapidKey: FIREBASE_VAPID_KEY };
+    return cachedConfig;
+  }
+
+  // 2. Check Vite env variables
   const envConfig = {
     apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
     authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
@@ -28,7 +38,7 @@ export const getFirebaseConfig = async () => {
     return cachedConfig;
   }
 
-  // 2. Fallback to server config endpoint
+  // 3. Fallback to server config endpoint
   try {
     const res = await notificationService.getFirebaseConfig();
     if (res.data?.success && res.data.config?.projectId) {

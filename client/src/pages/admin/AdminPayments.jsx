@@ -490,14 +490,12 @@ const AdminPayments = () => {
                   <span>{isMarathi ? 'वाहतूक खर्च:' : 'Transportation:'}</span>
                   <span>₹{(selectedPayment.estimate.transportationCharges || 0).toLocaleString('en-IN')}</span>
                 </div>
-                <div className="flex justify-between text-slate-600">
-                  <span>{isMarathi ? 'अतिरिक्त रसद:' : 'Additional Logistics:'}</span>
-                  <span>₹{(selectedPayment.estimate.additionalCharges || 0).toLocaleString('en-IN')}</span>
-                </div>
-                <div className="flex justify-between text-slate-600">
-                  <span>{isMarathi ? 'कर / GST:' : 'Tax / GST:'}</span>
-                  <span>₹{(selectedPayment.estimate.tax || 0).toLocaleString('en-IN')}</span>
-                </div>
+                {(selectedPayment.estimate.discount > 0) && (
+                  <div className="flex justify-between text-emerald-700 font-semibold">
+                    <span>{isMarathi ? 'सवलत:' : 'Discount:'}</span>
+                    <span>(-) ₹{selectedPayment.estimate.discount?.toLocaleString('en-IN')}</span>
+                  </div>
+                )}
               </div>
             )}
 

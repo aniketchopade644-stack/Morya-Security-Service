@@ -138,10 +138,26 @@ router.post('/', authenticateUser, async (req, res) => {
 // @access  Private (User)
 router.get('/my', authenticateUser, async (req, res) => {
   try {
-    const requests = await SecurityRequest.find({ user: req.user._id })
-      .populate('estimate')
+    const ServiceEstimate = require('../models/ServiceEstimate');
+    const rawRequests = await SecurityRequest.find({ user: req.user._id })
       .populate('payment')
       .sort({ createdAt: -1 });
+
+    const requests = await Promise.all(
+      rawRequests.map(async (r) => {
+        const reqObj = r.toObject();
+        const latestEstimate = await ServiceEstimate.findOne({ request: r._id }).sort({ createdAt: -1 });
+        if (latestEstimate) {
+          reqObj.estimate = latestEstimate;
+          if (!r.estimate || r.estimate.toString() !== latestEstimate._id.toString()) {
+            await SecurityRequest.findByIdAndUpdate(r._id, { estimate: latestEstimate._id });
+          }
+        } else {
+          reqObj.estimate = null;
+        }
+        return reqObj;
+      })
+    );
 
     return res.json({
       success: true,
@@ -170,19 +186,16 @@ router.get('/:id', authenticateUser, async (req, res) => {
       const estimate = await ServiceEstimate.findOne({ estimateId: id });
       if (estimate && estimate.request) {
         request = await SecurityRequest.findById(estimate.request)
-          .populate('estimate')
           .populate('payment')
           .populate('user', 'name email mobile address');
       }
     } else if (id.startsWith('MCF-')) {
       request = await SecurityRequest.findOne({ requestId: id })
-        .populate('estimate')
         .populate('payment')
         .populate('user', 'name email mobile address');
     } else {
       // Try finding by request _id
       request = await SecurityRequest.findById(id)
-        .populate('estimate')
         .populate('payment')
         .populate('user', 'name email mobile address');
 
@@ -191,7 +204,6 @@ router.get('/:id', authenticateUser, async (req, res) => {
         const est = await ServiceEstimate.findById(id);
         if (est && est.request) {
           request = await SecurityRequest.findById(est.request)
-            .populate('estimate')
             .populate('payment')
             .populate('user', 'name email mobile address');
         }
@@ -203,6 +215,16 @@ router.get('/:id', authenticateUser, async (req, res) => {
         success: false,
         message: 'Security service request not found.'
       });
+    }
+
+    // Always ensure the latest ServiceEstimate is attached to the request
+    const latestEstimate = await ServiceEstimate.findOne({ request: request._id }).sort({ createdAt: -1 });
+    request = request.toObject();
+    if (latestEstimate) {
+      request.estimate = latestEstimate;
+      await SecurityRequest.findByIdAndUpdate(request._id, { estimate: latestEstimate._id });
+    } else {
+      request.estimate = null;
     }
 
     // Role ownership check: user must own the request unless they are ADMIN

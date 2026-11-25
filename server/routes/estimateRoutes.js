@@ -16,8 +16,6 @@ router.post('/', authenticateUser, adminOnly, async (req, res) => {
       securityCharges = 0,
       durationCharges = 0,
       transportationCharges = 0,
-      additionalCharges = 0,
-      tax = 0,
       discount = 0,
       validUntil,
       notes = ''
@@ -39,23 +37,21 @@ router.post('/', authenticateUser, adminOnly, async (req, res) => {
     }
 
     // Dynamic Total Calculation with strict numeric validation and non-negative clamping
+    // Treat empty fields as 0 and prevent negative amounts
     const sec = Math.max(0, Number(securityCharges) || 0);
     const dur = Math.max(0, Number(durationCharges) || 0);
     const trans = Math.max(0, Number(transportationCharges) || 0);
-    const add = Math.max(0, Number(additionalCharges) || 0);
-    const tx = Math.max(0, Number(tax) || 0);
     const disc = Math.max(0, Number(discount) || 0);
 
-    // Backend authoritative formula: Total = Security + Duration + Transport + Additional + Tax - Discount
-    const calculatedTotal = Math.max(0, sec + dur + trans + add + tx - disc);
+    // Simplified calculation formula:
+    // Final Estimate = Security Personnel Charges + Duration / Shift Charges + Transportation Charges - Applicable Discount
+    const calculatedTotal = Math.max(0, sec + dur + trans - disc);
 
     // Check if an estimate already exists for this request (Revision)
-    let estimate = null;
-    if (request.estimate) {
+    // Find latest existing estimate for this request
+    let estimate = await ServiceEstimate.findOne({ request: request._id }).sort({ createdAt: -1 });
+    if (!estimate && request.estimate) {
       estimate = await ServiceEstimate.findById(request.estimate);
-    }
-    if (!estimate) {
-      estimate = await ServiceEstimate.findOne({ request: request._id }).sort({ createdAt: -1 });
     }
 
     let estimateId;
@@ -68,8 +64,8 @@ router.post('/', authenticateUser, adminOnly, async (req, res) => {
       estimate.securityCharges = sec;
       estimate.durationCharges = dur;
       estimate.transportationCharges = trans;
-      estimate.additionalCharges = add;
-      estimate.tax = tx;
+      estimate.additionalCharges = 0; // Completely removed / reset
+      estimate.tax = 0; // Completely removed / reset
       estimate.discount = disc;
       estimate.total = calculatedTotal;
       if (validUntil) estimate.validUntil = validUntil;
@@ -89,17 +85,37 @@ router.post('/', authenticateUser, adminOnly, async (req, res) => {
         securityCharges: sec,
         durationCharges: dur,
         transportationCharges: trans,
-        additionalCharges: add,
-        tax: tx,
+        additionalCharges: 0, // Completely removed / reset
+        tax: 0, // Completely removed / reset
         discount: disc,
         total: calculatedTotal,
         validUntil: validUntil || new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
-        notes: notes.trim(),
+        notes: notes ? notes.trim() : '',
         status: 'SENT'
       });
     }
 
-    // Update Request status to QUOTATION_SENT and link estimate
+    // Synchronize any existing estimate records for this request in MongoDB
+    // to guarantee identical latest values across all collections without deleting any records
+    await ServiceEstimate.updateMany(
+      { request: request._id },
+      {
+        $set: {
+          securityCharges: sec,
+          durationCharges: dur,
+          transportationCharges: trans,
+          additionalCharges: 0,
+          tax: 0,
+          discount: disc,
+          total: calculatedTotal,
+          status: 'SENT',
+          validUntil: estimate.validUntil,
+          notes: estimate.notes
+        }
+      }
+    );
+
+    // Update Request status to QUOTATION_SENT and ensure authoritative estimate link
     request.status = 'QUOTATION_SENT';
     request.estimate = estimate._id;
     await request.save();
@@ -143,14 +159,28 @@ router.post('/', authenticateUser, adminOnly, async (req, res) => {
   }
 });
 
-// @desc    Get user's estimates
+// @desc    Get user's estimates (deduplicated: one latest estimate per request)
 // @route   GET /api/estimates/my
 // @access  Private (User)
 router.get('/my', authenticateUser, async (req, res) => {
   try {
-    const estimates = await ServiceEstimate.find({ user: req.user._id })
-      .populate('request')
-      .sort({ createdAt: -1 });
+    // Find all requests belonging to this user that have at least one estimate
+    const userRequests = await SecurityRequest.find({ user: req.user._id }).select('_id');
+    const requestIds = userRequests.map((r) => r._id);
+
+    // For each request, fetch only the LATEST estimate document (prevents duplicate display)
+    const estimatePromises = requestIds.map((rid) =>
+      ServiceEstimate.findOne({ request: rid, user: req.user._id })
+        .sort({ createdAt: -1 })
+        .populate('request')
+    );
+
+    const allEstimates = await Promise.all(estimatePromises);
+
+    // Filter out nulls (requests with no estimate) and sort by most recent first
+    const estimates = allEstimates
+      .filter((e) => e !== null)
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
     return res.json({
       success: true,
@@ -171,14 +201,23 @@ router.get('/my', authenticateUser, async (req, res) => {
 router.get('/:id', authenticateUser, async (req, res) => {
   try {
     const { id } = req.params;
-    const query = id.startsWith('MCF-E') ? { estimateId: id } : { _id: id };
+    const mongoose = require('mongoose');
 
-    const estimate = await ServiceEstimate.findOne(query)
-      .populate({
-        path: 'request',
-        populate: { path: 'user', select: 'name email mobile address' }
-      })
-      .populate('user', 'name email mobile');
+    let estimate = null;
+
+    if (id.startsWith('MCF-E')) {
+      estimate = await ServiceEstimate.findOne({ estimateId: id });
+    } else if (id.startsWith('MCF-')) {
+      const secReq = await SecurityRequest.findOne({ requestId: id });
+      if (secReq) {
+        estimate = await ServiceEstimate.findOne({ request: secReq._id }).sort({ createdAt: -1 });
+      }
+    } else if (mongoose.Types.ObjectId.isValid(id)) {
+      estimate = await ServiceEstimate.findById(id);
+      if (!estimate) {
+        estimate = await ServiceEstimate.findOne({ request: id }).sort({ createdAt: -1 });
+      }
+    }
 
     if (!estimate) {
       return res.status(404).json({
@@ -187,8 +226,20 @@ router.get('/:id', authenticateUser, async (req, res) => {
       });
     }
 
+    await estimate.populate([
+      {
+        path: 'request',
+        populate: { path: 'user', select: 'name email mobile address' }
+      },
+      {
+        path: 'user',
+        select: 'name email mobile address'
+      }
+    ]);
+
     // RBAC check
-    if (req.user.role !== 'ADMIN' && estimate.user._id.toString() !== req.user._id.toString()) {
+    const estimateOwnerId = estimate.user?._id ? estimate.user._id.toString() : estimate.user?.toString();
+    if (req.user.role !== 'ADMIN' && estimateOwnerId !== req.user._id.toString()) {
       return res.status(403).json({
         success: false,
         message: 'Access denied: You do not own this estimate.'
@@ -200,6 +251,7 @@ router.get('/:id', authenticateUser, async (req, res) => {
       estimate
     });
   } catch (error) {
+    console.error('Get estimate error:', error);
     return res.status(500).json({
       success: false,
       message: 'Failed to retrieve estimate.'
@@ -213,9 +265,23 @@ router.get('/:id', authenticateUser, async (req, res) => {
 router.patch('/:id/accept', authenticateUser, async (req, res) => {
   try {
     const { id } = req.params;
-    const query = id.startsWith('MCF-E') ? { estimateId: id } : { _id: id };
+    const mongoose = require('mongoose');
 
-    const estimate = await ServiceEstimate.findOne(query).populate('request');
+    let estimate = null;
+    if (id.startsWith('MCF-E')) {
+      estimate = await ServiceEstimate.findOne({ estimateId: id }).populate('request');
+    } else if (id.startsWith('MCF-')) {
+      const secReq = await SecurityRequest.findOne({ requestId: id });
+      if (secReq) {
+        estimate = await ServiceEstimate.findOne({ request: secReq._id }).sort({ createdAt: -1 }).populate('request');
+      }
+    } else if (mongoose.Types.ObjectId.isValid(id)) {
+      estimate = await ServiceEstimate.findById(id).populate('request');
+      if (!estimate) {
+        estimate = await ServiceEstimate.findOne({ request: id }).sort({ createdAt: -1 }).populate('request');
+      }
+    }
+
     if (!estimate) {
       return res.status(404).json({
         success: false,
@@ -224,7 +290,8 @@ router.patch('/:id/accept', authenticateUser, async (req, res) => {
     }
 
     // Verify ownership
-    if (estimate.user.toString() !== req.user._id.toString()) {
+    const estimateOwnerId = estimate.user?._id ? estimate.user._id.toString() : estimate.user?.toString();
+    if (estimateOwnerId !== req.user._id.toString()) {
       return res.status(403).json({
         success: false,
         message: 'Access denied: You do not own this estimate.'
@@ -303,9 +370,23 @@ router.patch('/:id/reject', authenticateUser, async (req, res) => {
   try {
     const { id } = req.params;
     const { reason } = req.body;
-    const query = id.startsWith('MCF-E') ? { estimateId: id } : { _id: id };
+    const mongoose = require('mongoose');
 
-    const estimate = await ServiceEstimate.findOne(query).populate('request');
+    let estimate = null;
+    if (id.startsWith('MCF-E')) {
+      estimate = await ServiceEstimate.findOne({ estimateId: id }).populate('request');
+    } else if (id.startsWith('MCF-')) {
+      const secReq = await SecurityRequest.findOne({ requestId: id });
+      if (secReq) {
+        estimate = await ServiceEstimate.findOne({ request: secReq._id }).sort({ createdAt: -1 }).populate('request');
+      }
+    } else if (mongoose.Types.ObjectId.isValid(id)) {
+      estimate = await ServiceEstimate.findById(id).populate('request');
+      if (!estimate) {
+        estimate = await ServiceEstimate.findOne({ request: id }).sort({ createdAt: -1 }).populate('request');
+      }
+    }
+
     if (!estimate) {
       return res.status(404).json({
         success: false,
@@ -314,7 +395,8 @@ router.patch('/:id/reject', authenticateUser, async (req, res) => {
     }
 
     // Verify ownership
-    if (estimate.user.toString() !== req.user._id.toString()) {
+    const estimateOwnerId = estimate.user?._id ? estimate.user._id.toString() : estimate.user?.toString();
+    if (estimateOwnerId !== req.user._id.toString()) {
       return res.status(403).json({
         success: false,
         message: 'Access denied: You do not own this estimate.'

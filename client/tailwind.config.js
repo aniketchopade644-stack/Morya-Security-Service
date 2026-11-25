@@ -50,8 +50,8 @@ export default {
           600: '#2862a4',
           700: '#2457A7', // Secondary Royal Blue
           800: '#142B4A', // Primary Navy Blue
-          900: '#0e1e35',
-          950: '#070f1a',
+          900: '#142B4A', // Primary Navy Blue
+          950: '#142B4A', // Primary Navy Blue
         },
         accent: {
           50: '#fef6ec',

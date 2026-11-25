@@ -98,7 +98,7 @@ const ServiceAreas = () => {
               className="px-4 py-2 bg-brand-900 hover:bg-brand-800 text-white rounded-lg flex items-center"
             >
               <Phone className="w-3.5 h-3.5 mr-1 text-accent-400" />
-              Prof. Ajay Kadam (8766895605)
+              Ajay Kadam (8766895605)
             </a>
             <a
               href="tel:9511296374"

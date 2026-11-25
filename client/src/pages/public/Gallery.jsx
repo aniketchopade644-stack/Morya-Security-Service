@@ -64,16 +64,16 @@ const Gallery = () => {
         
         {/* Header */}
         <div className="text-center space-y-3 max-w-3xl mx-auto">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-100 text-brand-900 text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white border border-[#E2E8F0] text-[#142B4A] text-xs font-bold uppercase tracking-wider shadow-2xs">
             <Shield className="w-3.5 h-3.5 text-[#F2A541]" />
             <span>{isMarathi ? 'कार्यपद्धती दालन' : 'Operational Capabilities'}</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-brand-950">
+          <h1 className="text-3xl sm:text-4xl font-black text-[#142B4A]">
             {isMarathi ? 'सुरक्षा व बंदोबस्त कार्यपद्धती' : 'Operational Scope & Deployments'}
           </h1>
-          <p className="text-base text-slate-600">
+          <p className="text-base text-[#64748B]">
             {isMarathi 
-              ? 'मोर्या सिक्युरिटी सर्व्हिसेस यांच्या सेवांचे वास्तविक स्वरूप व सुरक्षा मापदंड.' 
+              ? 'मोर्या सिक्युरिटी सर्व्हिसेस यांच्या सेवांचे वास्तविक स्वरूप व सुरक्षा माप Flow.' 
               : 'Factual operational overview and deployment protocols practiced by Morya Security Services.'}
           </p>
         </div>
@@ -85,22 +85,22 @@ const Gallery = () => {
             return (
               <div
                 key={idx}
-                className="bg-white rounded-2xl border border-[#E2E8F0] p-8 shadow-sm space-y-5 flex flex-col justify-between"
+                className="bg-white rounded-2xl border border-[#E2E8F0] p-8 shadow-xs space-y-5 flex flex-col justify-between"
               >
                 <div className="space-y-4">
-                  <div className="w-12 h-12 rounded-xl bg-brand-900 text-[#F2A541] flex items-center justify-center shadow">
+                  <div className="w-12 h-12 rounded-xl bg-[#142B4A] text-[#F2A541] flex items-center justify-center shadow-xs">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h3 className="text-xl font-bold text-brand-950">
+                  <h3 className="text-xl font-bold text-[#142B4A]">
                     {sec.title}
                   </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <p className="text-sm text-[#64748B] leading-relaxed">
                     {sec.description}
                   </p>
                   
-                  <div className="pt-2 border-t border-slate-100 space-y-2">
+                  <div className="pt-2 border-t border-[#E2E8F0] space-y-2">
                     {sec.points.map((pt, pIdx) => (
-                      <div key={pIdx} className="flex items-center space-x-2 text-xs text-slate-700">
+                      <div key={pIdx} className="flex items-center space-x-2 text-xs text-[#263445]">
                         <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
                         <span>{pt}</span>
                       </div>
@@ -108,9 +108,9 @@ const Gallery = () => {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100">
-                  <span className="text-[11px] font-semibold text-slate-400">
-                    {isMarathi ? 'मोरया सिक्युरिटी सर्व्हिसेस' : 'Morya Security Services'}
+                <div className="pt-4 border-t border-[#E2E8F0]">
+                  <span className="text-[11px] font-semibold text-[#64748B]">
+                    {isMarathi ? 'मोर्या सिक्युरिटी सर्व्हिसेस' : 'Morya Security Services'}
                   </span>
                 </div>
               </div>
@@ -121,7 +121,7 @@ const Gallery = () => {
         <div className="text-center pt-4">
           <Link
             to="/dashboard/requests/new"
-            className="inline-flex items-center px-6 py-3 bg-[#142B4A] hover:bg-[#2457A7] text-white font-bold text-sm rounded-lg shadow transition-colors"
+            className="inline-flex items-center px-6 py-3 bg-[#142B4A] hover:bg-[#2457A7] text-white font-bold text-sm rounded-lg shadow-xs transition-colors"
           >
             {t('hero.ctaRequest')}
           </Link>

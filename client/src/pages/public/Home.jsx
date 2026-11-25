@@ -190,7 +190,7 @@ const Home = () => {
               <Phone className="w-4 h-4 text-[#F2A541]" />
               <span className="text-[#64748B] text-xs">{isMarathi ? 'संस्थापक:' : 'Founder:'}</span>
               <span className="text-[#142B4A] font-bold text-xs">
-                {isMarathi ? 'प्रा. अजय कदम – 8766895605' : 'Prof. Ajay Kadam – 8766895605'}
+                {isMarathi ? 'अजय कदम – 8766895605' : 'Ajay Kadam – 8766895605'}
               </span>
             </a>
             <span className="hidden sm:inline text-slate-300">•</span>
@@ -206,12 +206,12 @@ const Home = () => {
       </section>
 
       {/* ── PHOTO GALLERY & LIVE OPERATIONS ──── */}
-      <section id="gallery" className="py-16 bg-white border-b border-[#E2E8F0] scroll-mt-16">
+      <section id="gallery" className="py-16 bg-[#F3F6FA] border-b border-[#E2E8F0] scroll-mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           
           {/* Header */}
           <div className="text-center space-y-2 max-w-3xl mx-auto">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#142B4A]/5 border border-[#142B4A]/20 text-[#142B4A] text-xs font-bold tracking-wide">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white border border-[#E2E8F0] text-[#142B4A] text-xs font-bold tracking-wide shadow-2xs">
               <Camera className="w-3.5 h-3.5 text-[#F2A541]" />
               <span>{isMarathi ? 'प्रत्यक्ष कार्य व सुरक्षा पथक छायाचित्रे' : 'Live Field Operations & Squad Gallery'}</span>
             </div>
@@ -271,7 +271,7 @@ const Home = () => {
                       </span>
                     </div>
 
-                    <h3 className="font-bold text-base text-[#142B4A] line-clamp-1 group-hover:text-[#F2A541] transition-colors">
+                    <h3 className="font-bold text-base text-[#142B4A] line-clamp-1 group-hover:text-[#2457A7] transition-colors">
                       {item.title}
                     </h3>
 
@@ -282,11 +282,11 @@ const Home = () => {
                 </div>
 
                 {/* Footer Action */}
-                <div className="px-5 pb-5 pt-1 border-t border-slate-100 flex items-center justify-between gap-3">
+                <div className="px-5 pb-5 pt-3 border-t border-[#E2E8F0] flex items-center justify-between gap-3">
                   <button
                     type="button"
                     onClick={() => setSelectedPhoto(item)}
-                    className="text-xs text-[#142B4A] hover:text-[#F2A541] font-bold flex items-center space-x-1"
+                    className="text-xs text-[#142B4A] hover:text-[#2457A7] font-bold flex items-center space-x-1"
                   >
                     <span>{isMarathi ? 'छायाचित्र मोठे पहा' : 'View Full Photo'}</span>
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -384,10 +384,10 @@ const Home = () => {
               {[
                 {
                   title: t('about.founderTitle'),
-                  name: isMarathi ? 'प्रा. अजय कदम' : 'Prof. Ajay Kadam',
+                  name: isMarathi ? 'अजय कदम' : 'Ajay Kadam',
                   phone: '8766895605',
                   tel: '8766895605',
-                  desc: isMarathi ? 'संस्थेचे संस्थापक व मार्गदर्शक.' : 'Founder and guiding mentor of the commando organization.'
+                  desc: isMarathi ? 'संस्थापक व मार्गदर्शक.' : 'Founder and guiding mentor.'
                 },
                 {
                   title: t('about.inchargeTitle'),
@@ -732,7 +732,7 @@ const Home = () => {
               <div className="flex items-center justify-between bg-[#F3F6FA] rounded-lg border border-[#E2E8F0] p-4">
                 <div>
                   <p className="text-[11px] uppercase text-gray-400 font-medium">{t('about.founderTitle')}</p>
-                  <p className="font-semibold text-[#142B4A]">{isMarathi ? 'प्रा. अजय कदम' : 'Prof. Ajay Kadam'}</p>
+                  <p className="font-semibold text-[#142B4A]">{isMarathi ? 'अजय कदम' : 'Ajay Kadam'}</p>
                   <p className="text-xs text-[#64748B]">8766895605</p>
                 </div>
               </div>

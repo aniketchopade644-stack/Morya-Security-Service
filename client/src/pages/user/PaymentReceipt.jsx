@@ -100,7 +100,7 @@ const PaymentReceipt = () => {
         <div className="flex items-center space-x-2">
           <button
             onClick={handlePrint}
-            className="inline-flex items-center px-4 py-2 bg-[#142B4A] hover:bg-[#142B4A] text-white font-bold text-xs rounded-xl shadow transition-colors"
+            className="inline-flex items-center px-4 py-2 bg-[#142B4A] hover:bg-[#2457A7] text-white font-bold text-xs rounded-xl shadow transition-colors"
           >
             <Printer className="w-4 h-4 mr-1.5" />
             Print / Save PDF
@@ -109,10 +109,10 @@ const PaymentReceipt = () => {
       </div>
 
       {/* Official Receipt Card */}
-      <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-lg p-6 sm:p-10 space-y-8 text-slate-800 print:border-none print:shadow-none print:p-0">
+      <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-6 sm:p-10 space-y-8 text-slate-800 print:border-none print:shadow-none print:p-0">
         
         {/* Letterhead */}
-        <div className="border-b-2 border-brand-900 pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="border-b-2 border-[#142B4A] pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center space-x-2">
               <span className="w-8 h-8 rounded-lg bg-[#142B4A] text-[#F2A541] flex items-center justify-center font-black text-sm">
@@ -257,18 +257,6 @@ const PaymentReceipt = () => {
                     ₹{(est.transportationCharges || 0).toLocaleString('en-IN')}
                   </td>
                 </tr>
-                <tr>
-                  <td className="py-2.5 px-4 text-slate-700">Logistics & Additional Equipment Charges</td>
-                  <td className="py-2.5 px-4 text-right font-medium">
-                    ₹{(est.additionalCharges || 0).toLocaleString('en-IN')}
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-2.5 px-4 text-slate-700">Tax / GST (18%)</td>
-                  <td className="py-2.5 px-4 text-right font-medium">
-                    ₹{(est.tax || 0).toLocaleString('en-IN')}
-                  </td>
-                </tr>
                 {(est.discount > 0) && (
                   <tr className="text-emerald-700 bg-emerald-50/50">
                     <td className="py-2.5 px-4 font-semibold">Special Discount / Concession</td>
@@ -277,7 +265,7 @@ const PaymentReceipt = () => {
                     </td>
                   </tr>
                 )}
-                <tr className="bg-slate-900 text-white font-bold text-sm">
+                <tr className="bg-[#142B4A] text-white font-bold text-sm">
                   <td className="py-3 px-4">Total Amount Paid</td>
                   <td className="py-3 px-4 text-right text-base text-[#F2A541] font-black">
                     ₹{payment.amount.toLocaleString('en-IN')}

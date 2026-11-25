@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+server/firebase-service-account.json
+server/.env
+.env
+.env.*
+!.env.example

@@ -64,15 +64,15 @@ export const serviceApi = {
 // Requests endpoints
 export const requestService = {
   create: (data) => api.post('/requests', data),
-  getMyRequests: () => api.get('/requests/my'),
-  getById: (id) => api.get(`/requests/${id}`)
+  getMyRequests: () => api.get('/requests/my', { params: { _t: Date.now() } }),
+  getById: (id) => api.get(`/requests/${id}`, { params: { _t: Date.now() } })
 };
 
 // Estimates endpoints
 export const estimateService = {
   create: (data) => api.post('/estimates', data),
-  getMyEstimates: () => api.get('/estimates/my'),
-  getById: (id) => api.get(`/estimates/${id}`),
+  getMyEstimates: () => api.get('/estimates/my', { params: { _t: Date.now() } }),
+  getById: (id) => api.get(`/estimates/${id}`, { params: { _t: Date.now() } }),
   accept: (id) => api.patch(`/estimates/${id}/accept`),
   reject: (id, reason) => api.patch(`/estimates/${id}/reject`, { reason })
 };
@@ -91,9 +91,9 @@ export const paymentService = {
 
 // Admin endpoints
 export const adminService = {
-  getDashboard: () => api.get('/admin/dashboard'),
-  getRequests: (params) => api.get('/admin/requests', { params }),
-  getRequestById: (id) => api.get(`/admin/requests/${id}`),
+  getDashboard: () => api.get('/admin/dashboard', { params: { _t: Date.now() } }),
+  getRequests: (params) => api.get('/admin/requests', { params: { ...params, _t: Date.now() } }),
+  getRequestById: (id) => api.get(`/admin/requests/${id}`, { params: { _t: Date.now() } }),
   updateRequestStatus: (id, data) => api.patch(`/admin/requests/${id}/status`, data),
   getPayments: (params) => api.get('/admin/payments', { params }),
   updatePaymentStatus: (id, data) => api.patch(`/admin/payments/${id}/status`, data),

@@ -60,7 +60,10 @@ router.post('/initiate', authenticateUser, async (req, res) => {
       });
     }
 
-    const estimate = request.estimate;
+    let estimate = request.estimate;
+    if (!estimate || typeof estimate.total !== 'number') {
+      estimate = await ServiceEstimate.findOne({ request: request._id }).sort({ createdAt: -1 });
+    }
     if (!estimate) {
       return res.status(400).json({
         success: false,

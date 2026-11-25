@@ -85,46 +85,46 @@ const HowItWorks = () => {
         
         {/* Header */}
         <div className="text-center space-y-3 max-w-3xl mx-auto">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-100 text-brand-900 text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white border border-[#E2E8F0] text-[#142B4A] text-xs font-bold uppercase tracking-wider shadow-2xs">
             <ShieldCheck className="w-3.5 h-3.5 text-[#F2A541]" />
             <span>{isMarathi ? 'पारदर्शक कार्यप्रणाली' : 'End-to-End Workflow'}</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-brand-950">
+          <h1 className="text-3xl sm:text-4xl font-black text-[#142B4A]">
             {t('howItWorks.title')}
           </h1>
-          <p className="text-base text-slate-600">
+          <p className="text-base text-[#64748B]">
             {t('howItWorks.subtitle')}
           </p>
         </div>
 
         {/* Steps List */}
-        <div className="space-y-6">
+        <div className="space-y-4">
           {steps.map((step, idx) => {
             const Icon = step.icon;
             return (
               <div
                 key={idx}
-                className="bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-start md:items-center gap-6"
+                className="bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-7 shadow-xs flex flex-col md:flex-row items-start md:items-center gap-6"
               >
                 <div className="flex items-center space-x-4 shrink-0">
-                  <span className="text-4xl font-black text-brand-200 w-12 text-center">
+                  <span className="text-3xl sm:text-4xl font-black text-slate-300 w-12 text-center">
                     {step.num}
                   </span>
-                  <div className="w-14 h-14 rounded-2xl bg-brand-50 border border-brand-200 flex items-center justify-center text-[#F2A541]">
-                    <Icon className="w-7 h-7" />
+                  <div className="w-12 h-12 rounded-xl bg-[#F3F6FA] border border-[#E2E8F0] flex items-center justify-center text-[#142B4A] shadow-2xs">
+                    <Icon className="w-6 h-6 text-[#142B4A]" />
                   </div>
                 </div>
 
-                <div className="flex-1 space-y-1">
+                <div className="flex-1 space-y-1.5">
                   <div className="flex items-center space-x-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#142B4A] bg-[#F3F6FA] border border-[#E2E8F0] px-2.5 py-0.5 rounded-md">
                       {step.badge}
                     </span>
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900">
+                  <h3 className="text-lg font-bold text-[#142B4A]">
                     {step.title}
                   </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <p className="text-sm text-[#64748B] leading-relaxed">
                     {step.details}
                   </p>
                 </div>
@@ -133,12 +133,12 @@ const HowItWorks = () => {
           })}
         </div>
 
-        {/* Call to action */}
-        <div className="bg-brand-900 text-white rounded-2xl p-8 sm:p-10 text-center space-y-4 shadow-xl">
-          <h2 className="text-2xl sm:text-3xl font-bold">
-            {isMarathi ? 'आत्ताच ऑनलाइन सुरक्षा सेवा विनंती दाखल करा' : 'Ready to Request Professional Bandobast?'}
+        {/* CTA Banner */}
+        <div className="bg-[#142B4A] rounded-2xl p-8 sm:p-12 text-center text-white space-y-4 shadow-sm">
+          <h2 className="text-2xl sm:text-3xl font-black text-white">
+            {isMarathi ? 'आताच सुरक्षा सेवेसाठी विनंती नोंदवा' : 'Ready to Request Security Bandobast?'}
           </h2>
-          <p className="text-slate-300 text-sm max-w-xl mx-auto">
+          <p className="text-slate-200 text-sm max-w-xl mx-auto">
             {isMarathi 
               ? 'काही मिनिटांत विनंती नोंदवून अधिकृत अंदाजपत्रक व बुकिंग मिळवा.' 
               : 'Submit your requirements now to receive an official review and custom Service Estimate.'}
@@ -146,7 +146,7 @@ const HowItWorks = () => {
           <div className="pt-2">
             <Link
               to="/dashboard/requests/new"
-              className="inline-flex items-center px-6 py-3.5 bg-[#142B4A] hover:bg-[#2457A7] text-white font-bold text-sm rounded-lg shadow-lg transition-colors"
+              className="inline-flex items-center px-6 py-3 bg-white hover:bg-[#F3F6FA] text-[#142B4A] hover:text-[#2457A7] font-bold text-sm rounded-lg shadow-xs transition-colors"
             >
               <span>{t('hero.ctaRequest')}</span>
               <ArrowRight className="w-4 h-4 ml-2" />

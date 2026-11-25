@@ -30,7 +30,7 @@ const ServiceDetails = () => {
   if (loading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-brand-800 border-t-accent-600 rounded-full animate-spin"></div>
+        <div className="w-8 h-8 border-4 border-[#142B4A] border-t-[#F2A541] rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -38,8 +38,8 @@ const ServiceDetails = () => {
   if (!service) {
     return (
       <div className="max-w-3xl mx-auto py-16 px-4 text-center">
-        <h2 className="text-xl font-bold text-slate-800">{t('common.serviceNotFound')}</h2>
-        <Link to="/services" className="mt-4 inline-block text-brand-700 underline text-sm">
+        <h2 className="text-xl font-bold text-[#142B4A]">{t('common.serviceNotFound')}</h2>
+        <Link to="/services" className="mt-4 inline-block text-[#2457A7] hover:text-[#142B4A] underline text-sm">
           {t('common.returnToServices')}
         </Link>
       </div>
@@ -55,53 +55,53 @@ const ServiceDetails = () => {
         
         <Link
           to="/services"
-          className="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-slate-900"
+          className="inline-flex items-center text-xs font-semibold text-[#64748B] hover:text-[#142B4A] transition-colors"
         >
           <ArrowLeft className="w-4 h-4 mr-1" />
           {t('common.backToServices')}
         </Link>
 
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-8 shadow-sm space-y-6">
-          <div className="flex items-center space-x-3 pb-6 border-b border-slate-100">
-            <div className="w-14 h-14 rounded-xl bg-brand-50 border border-brand-200 flex items-center justify-center text-brand-800">
-              <Shield className="w-8 h-8 text-brand-800" />
+        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="flex items-center space-x-4 pb-6 border-b border-[#E2E8F0]">
+            <div className="w-14 h-14 rounded-xl bg-[#F3F6FA] border border-[#E2E8F0] flex items-center justify-center text-[#142B4A] shrink-0">
+              <Shield className="w-8 h-8 text-[#142B4A]" />
             </div>
             <div>
-              <h1 className="text-2xl sm:text-3xl font-black text-brand-950">
+              <h1 className="text-2xl sm:text-3xl font-black text-[#142B4A]">
                 {name}
               </h1>
             </div>
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
+            <h3 className="text-xs font-bold text-[#142B4A] uppercase tracking-wider">
               {t('common.serviceScope')}
             </h3>
-            <p className="text-base text-slate-700 leading-relaxed">
+            <p className="text-base text-[#263445] leading-relaxed">
               {desc}
             </p>
             {!isMarathi && service.details && (
-              <div className="p-4 bg-[#F3F6FA] rounded-xl border border-[#E2E8F0] text-sm text-slate-600 leading-relaxed">
+              <div className="p-4 bg-[#F3F6FA] rounded-xl border border-[#E2E8F0] text-sm text-[#64748B] leading-relaxed">
                 {service.details}
               </div>
             )}
           </div>
 
-          <div className="p-4 bg-brand-50/60 rounded-xl border border-brand-100 space-y-2">
-            <h4 className="text-xs font-bold text-brand-900 uppercase tracking-wider">
+          <div className="p-4 bg-[#F3F6FA] rounded-xl border border-[#E2E8F0] space-y-2">
+            <h4 className="text-xs font-bold text-[#142B4A] uppercase tracking-wider">
               {t('common.operationalProtocol')}
             </h4>
-            <ul className="text-xs text-slate-600 space-y-1.5">
+            <ul className="text-xs text-[#64748B] space-y-1.5">
               <li>• {t('common.protocolOne')}</li>
               <li>• {t('common.protocolTwo')}</li>
               <li>• {t('common.protocolThree')}</li>
             </ul>
           </div>
 
-          <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="pt-6 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-4">
             <a
               href="tel:8766895605"
-              className="text-xs font-semibold text-slate-700 flex items-center hover:text-[#F2A541]"
+              className="text-xs font-semibold text-[#263445] flex items-center hover:text-[#2457A7] transition-colors"
             >
               <Phone className="w-4 h-4 mr-1 text-[#F2A541]" />
               {t('common.directInquiry', { phone: '8766895605' })}
@@ -109,7 +109,7 @@ const ServiceDetails = () => {
 
             <Link
               to={`/dashboard/requests/new?serviceId=${service._id}`}
-              className="w-full sm:w-auto px-6 py-3 bg-[#142B4A] hover:bg-[#2457A7] text-white font-bold text-sm rounded-lg shadow text-center transition-colors"
+              className="w-full sm:w-auto px-6 py-2.5 bg-[#142B4A] hover:bg-[#2457A7] text-white font-bold text-sm rounded-lg shadow-xs text-center transition-colors"
             >
               {t('services.requestNow')}
             </Link>

@@ -24,21 +24,21 @@ const PaymentPending = () => {
 
   return (
     <div className="max-w-2xl mx-auto py-10 px-4">
-      <div className="bg-white rounded-2xl border border-amber-300 p-8 sm:p-10 shadow-xl text-center space-y-6">
+      <div className="bg-white rounded-2xl border border-[#E2E8F0] p-8 sm:p-10 shadow-sm text-center space-y-6">
         
         {/* Pending Icon */}
-        <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto text-amber-600 shadow-inner">
-          <Clock className="w-12 h-12 animate-pulse" />
+        <div className="w-20 h-20 bg-amber-50 rounded-full flex items-center justify-center mx-auto text-[#F2A541] border border-amber-200 shadow-inner">
+          <Clock className="w-10 h-10 animate-pulse" />
         </div>
 
         <div className="space-y-2">
-          <span className="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-900 text-xs font-black uppercase tracking-wider border border-amber-200">
+          <span className="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-900 text-xs font-bold uppercase tracking-wider border border-amber-200">
             {isMarathi ? 'पडताळणी प्रलंबित' : 'Awaiting Administrative Verification'}
           </span>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#142B4A]">
             {isMarathi ? 'पेमेंट नोंदवले गेले आहे' : 'Payment Confirmation Recorded'}
           </h1>
-          <p className="text-xs text-slate-600 max-w-md mx-auto">
+          <p className="text-xs text-[#64748B] max-w-md mx-auto">
             {isMarathi
               ? 'आपल्या फोनपे पेमेंटची माहिती प्राप्त झाली आहे. बँक किंवा फोनपे व्यवहाराची पडताळणी झाल्यानंतर आपली बुकिंग निश्चित केली जाईल.'
               : 'Your payment submission has been received. Our administrative team will verify the transaction against bank records before confirming your security booking.'}
@@ -46,7 +46,7 @@ const PaymentPending = () => {
         </div>
 
         {/* Verification Summary Card */}
-        <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 text-left text-xs space-y-3.5">
+        <div className="bg-[#F3F6FA] border border-[#E2E8F0] rounded-xl p-5 text-left text-xs space-y-3.5">
           
           {/* Request ID */}
           <div className="flex justify-between items-center border-b border-slate-200 pb-2.5">
@@ -143,7 +143,7 @@ const PaymentPending = () => {
           {request?._id && (
             <Link
               to={`/dashboard/requests/${request._id}`}
-              className="w-full sm:w-auto px-5 py-3 bg-brand-900 hover:bg-brand-800 text-white font-bold text-xs rounded-xl shadow transition-colors flex items-center justify-center space-x-1.5"
+              className="w-full sm:w-auto px-5 py-3 bg-[#142B4A] hover:bg-[#2457A7] text-white font-bold text-xs rounded-xl shadow transition-colors flex items-center justify-center space-x-1.5"
             >
               <FileText className="w-4 h-4" />
               <span>{isMarathi ? 'विनंती तपशील पहा' : 'View Request Details'}</span>
@@ -152,17 +152,17 @@ const PaymentPending = () => {
 
           <Link
             to="/dashboard/payments"
-            className="w-full sm:w-auto px-5 py-3 bg-accent-600 hover:bg-accent-500 text-white font-bold text-xs rounded-xl shadow transition-colors flex items-center justify-center space-x-1.5"
+            className="w-full sm:w-auto px-5 py-3 bg-[#F3F6FA] hover:bg-slate-200 text-[#142B4A] font-bold text-xs rounded-xl border border-[#E2E8F0] transition-colors flex items-center justify-center space-x-1.5"
           >
-            <CreditCard className="w-4 h-4" />
+            <CreditCard className="w-4 h-4 text-[#F2A541]" />
             <span>{isMarathi ? 'पेमेंट केंद्र' : 'Payments Center'}</span>
           </Link>
 
           <Link
             to="/dashboard"
-            className="w-full sm:w-auto px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl transition-colors flex items-center justify-center space-x-1.5"
+            className="w-full sm:w-auto px-5 py-3 bg-white hover:bg-slate-50 text-[#263445] font-bold text-xs rounded-xl border border-[#E2E8F0] transition-colors flex items-center justify-center space-x-1.5"
           >
-            <Home className="w-4 h-4" />
+            <Home className="w-4 h-4 text-[#64748B]" />
             <span>{isMarathi ? 'डॅशबोर्डवर जा' : 'Go to Dashboard'}</span>
           </Link>
         </div>

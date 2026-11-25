@@ -13,6 +13,10 @@
     color: #263445;
     background-color: #FFFFFF;
   }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: #142B4A;
+  }
 }
 
 /* Custom scrollbars */

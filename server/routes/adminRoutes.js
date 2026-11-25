@@ -111,12 +111,27 @@ router.get('/requests', async (req, res) => {
       ];
     }
 
-    const requests = await SecurityRequest.find(filter)
+    const rawRequests = await SecurityRequest.find(filter)
       .populate('user', 'name email mobile')
       .populate('service', 'name nameMarathi')
-      .populate('estimate')
       .populate('payment')
       .sort({ createdAt: -1 });
+
+    const requests = await Promise.all(
+      rawRequests.map(async (r) => {
+        const reqObj = r.toObject();
+        const latestEstimate = await ServiceEstimate.findOne({ request: r._id }).sort({ createdAt: -1 });
+        if (latestEstimate) {
+          reqObj.estimate = latestEstimate;
+          if (!r.estimate || r.estimate.toString() !== latestEstimate._id.toString()) {
+            await SecurityRequest.findByIdAndUpdate(r._id, { estimate: latestEstimate._id });
+          }
+        } else {
+          reqObj.estimate = null;
+        }
+        return reqObj;
+      })
+    );
 
     return res.json({
       success: true,
@@ -137,20 +152,20 @@ router.get('/requests/:id', async (req, res) => {
 
     let request = await SecurityRequest.findOne(query)
       .populate('user', 'name email mobile address createdAt')
-      .populate('estimate')
       .populate('payment');
 
     if (!request) {
       return res.status(404).json({ success: false, message: 'Request not found.' });
     }
 
-    if (!request.estimate) {
-      const existingEstimate = await ServiceEstimate.findOne({ request: request._id }).sort({ createdAt: -1 });
-      if (existingEstimate) {
-        request = request.toObject();
-        request.estimate = existingEstimate;
-        await SecurityRequest.findByIdAndUpdate(request._id, { estimate: existingEstimate._id });
-      }
+    // Always fetch the latest ServiceEstimate for this request to guarantee latest values
+    const latestEstimate = await ServiceEstimate.findOne({ request: request._id }).sort({ createdAt: -1 });
+    request = request.toObject();
+    if (latestEstimate) {
+      request.estimate = latestEstimate;
+      await SecurityRequest.findByIdAndUpdate(request._id, { estimate: latestEstimate._id });
+    } else {
+      request.estimate = null;
     }
 
     const activities = await RequestActivity.find({ request: request._id })

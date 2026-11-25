@@ -163,7 +163,7 @@ const Navbar = () => {
                   onClick={(e) => handleNavClick(e, link)}
                   className={`px-3 py-1.5 text-sm font-medium rounded-md transition-all cursor-pointer ${
                     active
-                      ? 'text-[#142B4A] bg-[#F3F6FA] font-bold shadow-2xs border border-[#E2E8F0]'
+                      ? 'text-[#142B4A] bg-[#F3F6FA] font-bold shadow-2xs border border-[#E2E8F0] border-b-2 border-b-[#F2A541]'
                       : 'text-[#263445] hover:text-[#142B4A] hover:bg-[#F3F6FA]'
                   }`}
                 >
