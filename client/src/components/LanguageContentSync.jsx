@@ -226,7 +226,7 @@ const marathiAttributes = {
   'e.g. 9876543210 or user@example.com': 'उदा. ९८७६५४३२१० किंवा user@example.com',
   'e.g. Ramesh Patil': 'उदा. रमेश पाटील',
   'e.g. Pandharpur, Solapur': 'उदा. पंढरपूर, सोलापूर',
-  'e.g. admin@moryasecurity.in': 'उदा. admin@moryasecurity.in',
+  'Enter admin email or mobile': 'प्रशासक ईमेल किंवा मोबाईल क्रमांक टाका',
   'Search Payment/Request/User...': 'पेमेंट/विनंती/वापरकर्ता शोधा...',
   'Search by Payment ID or Razorpay Ref...': 'पेमेंट आयडी किंवा रेझरपे संदर्भाने शोधा...'
 };

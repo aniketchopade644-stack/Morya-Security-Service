@@ -61,7 +61,7 @@ const seedDatabase = async () => {
     console.log('Seeding initial data...');
 
     // 1. Seed or Verify single authorized ADMIN
-    const adminEmail = (process.env.ADMIN_EMAIL || 'admin@moryasecurity.in').toLowerCase().trim();
+    const adminEmail = (process.env.ADMIN_EMAIL || 'aniketchopade644@gmail.com').toLowerCase().trim();
     const adminMobile = (process.env.ADMIN_MOBILE || '8766895605').trim();
     const adminPassword = process.env.ADMIN_PASSWORD || 'MoryaAdmin@2026';
     const adminName = process.env.ADMIN_NAME || 'Prof. Ajay Kadam (Founder)';

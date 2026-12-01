@@ -26,9 +26,14 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {
-      // Clear token if expired or invalid
+      // Clear token if session expired or invalid (do not wipe session on password confirmation mismatch)
       const currentPath = window.location.pathname;
-      if (!currentPath.includes('/login') && !currentPath.includes('/register')) {
+      const errorCode = error.response?.data?.code;
+      if (
+        !currentPath.includes('/login') &&
+        !currentPath.includes('/register') &&
+        errorCode !== 'INVALID_PASSWORD'
+      ) {
         localStorage.removeItem('morya_token');
         localStorage.removeItem('morya_user');
       }
@@ -99,6 +104,14 @@ export const adminService = {
   updatePaymentStatus: (id, data) => api.patch(`/admin/payments/${id}/status`, data),
   getUsers: () => api.get('/admin/users'),
   getReports: () => api.get('/admin/reports')
+};
+
+// Admin email change workflow endpoints
+export const adminEmailService = {
+  getStatus: () => api.get('/admin/email-change/status', { params: { _t: Date.now() } }),
+  requestChange: (data) => api.post('/admin/email-change/request', data),
+  cancelPending: () => api.delete('/admin/email-change/pending'),
+  verifyToken: (token) => api.post('/admin/email-change/verify', { token })
 };
 
 // Notifications endpoints

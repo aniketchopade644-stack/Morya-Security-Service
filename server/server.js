@@ -4,6 +4,7 @@ const cors = require('cors');
 const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
 const connectDB = require('./config/db');
+const { getEmailConfigStatus } = require('./utils/email');
 
 // Import routes
 const authRoutes = require('./routes/authRoutes');
@@ -13,6 +14,7 @@ const requestRoutes = require('./routes/requestRoutes');
 const estimateRoutes = require('./routes/estimateRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const adminEmailRoutes = require('./routes/adminEmailRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
 
 const app = express();
@@ -55,6 +57,7 @@ app.use('/api/services', serviceRoutes);
 app.use('/api/requests', requestRoutes);
 app.use('/api/estimates', estimateRoutes);
 app.use('/api/payments', paymentRoutes);
+app.use('/api/admin/email-change', adminEmailRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/notifications', notificationRoutes);
 
@@ -88,9 +91,15 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
+  const emailStatus = getEmailConfigStatus();
   console.log(`====================================================`);
   console.log(`🚀 Morya Security Services Server running on port ${PORT}`);
   console.log(`🛡️  Organization: Morya Security Services`);
   console.log(`📍 Solapur / Pandharpur / Ropale`);
+  if (emailStatus.configured) {
+    console.log(`📧 SMTP Email configured (${process.env.SMTP_HOST}:${process.env.SMTP_PORT || 587})`);
+  } else {
+    console.warn(`⚠️  SMTP Email not configured (missing: ${emailStatus.missingFields.join(', ')})`);
+  }
   console.log(`====================================================`);
 });

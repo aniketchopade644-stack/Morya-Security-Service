@@ -24,6 +24,7 @@ import Gallery from './pages/public/Gallery';
 import Login from './pages/public/Login';
 import Register from './pages/public/Register';
 import AdminLogin from './pages/public/AdminLogin';
+import VerifyAdminEmail from './pages/public/VerifyAdminEmail';
 
 // User Dashboard Pages
 import UserDashboard from './pages/user/UserDashboard';
@@ -50,6 +51,7 @@ import AdminPayments from './pages/admin/AdminPayments';
 import AdminServices from './pages/admin/AdminServices';
 import AdminUsers from './pages/admin/AdminUsers';
 import AdminNotifications from './pages/admin/AdminNotifications';
+import AdminSettings from './pages/admin/AdminSettings';
 
 // ─── Public Layout: wraps public pages with Navbar + Footer ───────────────────
 const MainLayout = () => (
@@ -140,6 +142,7 @@ function App() {
             <Route path="services" element={<AdminServices />} />
             <Route path="users" element={<AdminUsers />} />
             <Route path="notifications" element={<AdminNotifications />} />
+            <Route path="settings" element={<AdminSettings />} />
           </Route>
 
           {/* ══════════════════════════════════════════════════════════════════
@@ -157,6 +160,7 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin/verify-email" element={<VerifyAdminEmail />} />
             {/* 404 Fallback */}
             <Route path="*" element={<NotFound />} />
           </Route>

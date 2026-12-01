@@ -406,7 +406,8 @@ Object.assign(resources.en.translation, {
     loadingEstimate: 'Loading estimate...',
     transactionHistory: 'Transaction History', paymentHistory: 'Payment History',
     viewRequest: 'View Request', securityService: 'Security Service',
-    viewFullHistory: 'Full History'
+    viewFullHistory: 'Full History',
+    accountSettings: 'Admin Settings'
   },
   myRequests: {
     requestId: 'Request ID',
@@ -489,6 +490,84 @@ Object.assign(resources.en.translation, {
     loadingReceipt: 'Loading official tax receipt...',
     cardPayment: 'Card Payment',
     upiPayment: 'UPI (Unified Payments Interface)'
+  },
+  adminSettings: {
+    pageTitle: 'Admin Settings',
+    pageSubtitle: 'Manage the authorized Morya Security Services administrator credentials and security settings',
+    profileHeading: 'Authorized Administrator Profile',
+    adminNameLabel: 'Administrator Name',
+    adminMobileLabel: 'Registered Mobile',
+    accountRoleLabel: 'Authorization Role',
+    roleValue: 'Single Authorized ADMIN',
+    singleAdminNotice: 'Only one authorized Admin account exists for Morya Security Services. Email changes require password verification and confirmation via a verification link sent to the new email inbox.',
+    changeEmailHeading: 'Change Email Address',
+    changeEmailDesc: 'Enter a new email address and confirm with your current password. Your current email stays active until you click the verification link sent to the new address.',
+    currentEmailLabel: 'Current Registered Admin Email',
+    newEmailLabel: 'New Email Address',
+    newEmailPlaceholder: 'Enter new email address',
+    confirmNewEmailLabel: 'Confirm New Email Address',
+    confirmNewEmailPlaceholder: 'Re-enter new email address',
+    currentPasswordLabel: 'Current Password',
+    currentPasswordPlaceholder: 'Enter current admin password',
+    sendVerificationBtn: 'Send Verification Email',
+    sendingVerificationBtn: 'Sending Verification Email...',
+    pendingTitle: 'Email Verification Pending',
+    pendingDesc: 'A verification link has been sent to {{email}}. Please open your inbox and click the link to complete the change.',
+    pendingNoChangeNote: 'Your current Admin email remains unchanged until verification is completed.',
+    expiresAtLabel: 'Link expires at:',
+    checkStatusBtn: 'Check Verification Status',
+    checkingStatusBtn: 'Checking...',
+    cancelPendingBtn: 'Cancel Pending Request',
+    cancellingBtn: 'Cancelling...',
+    smtpNotConfiguredWarning: 'SMTP email delivery is not configured on the server. Add SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, and EMAIL_FROM in server/.env (or Render Environment Variables) before sending verification emails.',
+    smtpMissingVarsLabel: 'Missing server variables: {{fields}}',
+    statusVerifiedLabel: 'Verified & Active',
+    statusPendingLabel: 'Pending Verification',
+    loadingStatus: 'Loading admin settings...',
+    refreshSuccessStillPending: 'Still waiting for verification of {{email}}.',
+    refreshSuccessUpdated: 'Your email address change has been verified and applied!',
+    errors: {
+      MISSING_FIELDS: 'Please fill in new email, confirm email, and current password.',
+      INVALID_EMAIL: 'Please enter a valid email address.',
+      EMAIL_MISMATCH: 'New email address and confirmation email do not match.',
+      SAME_AS_CURRENT_EMAIL: 'New email address must be different from your current email address.',
+      INVALID_PASSWORD: 'Current password is incorrect.',
+      EMAIL_ALREADY_EXISTS: 'This email address is already registered.',
+      EMAIL_NOT_CONFIGURED: 'Server email delivery (SMTP) is not configured. Configure SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, and EMAIL_FROM on the backend server.',
+      SMTP_AUTH_FAILED: 'SMTP authentication failed. Please verify SMTP_USER and your Gmail App Password (SMTP_PASS) in server configuration.',
+      SMTP_CONNECTION_FAILED: 'Could not connect to the SMTP mail server. Please verify SMTP_HOST, SMTP_PORT, and SMTP_SECURE settings.',
+      EMAIL_DELIVERY_FAILED: 'Failed to deliver verification email. Please check recipient email address and SMTP configuration, then try again.',
+      RATE_LIMIT_EXCEEDED: 'Too many attempts. Please wait a few minutes before trying again.',
+      FORBIDDEN: 'Only the authorized Administrator account can perform this action.',
+      SERVER_ERROR: 'An unexpected error occurred. Please try again.'
+    },
+    success: {
+      VERIFICATION_EMAIL_SENT: 'Verification email sent to {{email}}. Please click the link inside the email to activate your new login email.',
+      PENDING_REQUEST_CANCELLED: 'Pending email change request has been cancelled.'
+    }
+  },
+  verifyAdminEmail: {
+    title: 'Admin Email Verification',
+    subtitle: 'Morya Security Services • Account Security Verification',
+    verifyingHeading: 'Verifying Email Change...',
+    verifyingDesc: 'Please wait while we validate your single-use security token and update your administrator account.',
+    successHeading: 'Email Address Updated Successfully',
+    successDesc: 'Your new administrator email address has been verified and saved. Please use your new email address for all future Admin logins (your previous email is no longer active for login).',
+    errorHeading: 'Verification Could Not Be Completed',
+    missingToken: 'No verification token was provided in the link.',
+    goToLoginBtn: 'Go to Admin Login',
+    goToSettingsBtn: 'Go to Admin Settings',
+    returnHomeBtn: 'Return to Website',
+    errors: {
+      INVALID_TOKEN: 'This verification link is invalid or malformed.',
+      TOKEN_ALREADY_USED: 'This verification link has already been used.',
+      TOKEN_CANCELLED: 'This verification request has been cancelled or replaced by a newer request.',
+      TOKEN_EXPIRED: 'This verification link has expired. Please request a new email change from Admin Settings.',
+      EMAIL_ALREADY_EXISTS: 'This email address is already registered to another account.',
+      FORBIDDEN: 'Authorization denied for this account.',
+      RATE_LIMIT_EXCEEDED: 'Too many verification attempts. Please try again later.',
+      SERVER_ERROR: 'Unable to verify email right now. Please try again.'
+    }
   }
 });
 
@@ -524,7 +603,8 @@ Object.assign(resources.mr.translation, {
     loadingEstimate: 'अंदाजपत्रक लोड होत आहे...',
     transactionHistory: 'व्यवहार इतिहास', paymentHistory: 'पेमेंट इतिहास',
     viewRequest: 'विनंती पहा', securityService: 'सुरक्षा सेवा',
-    viewFullHistory: 'संपूर्ण इतिहास'
+    viewFullHistory: 'संपूर्ण इतिहास',
+    accountSettings: 'प्रशासक सेटिंग्ज'
   },
   myRequests: {
     requestId: 'विनंती क्र.',
@@ -607,6 +687,84 @@ Object.assign(resources.mr.translation, {
     loadingReceipt: 'अधिकृत कर पावती लोड होत आहे...',
     cardPayment: 'कार्ड देयक',
     upiPayment: 'यूपीआय (UPI)'
+  },
+  adminSettings: {
+    pageTitle: 'प्रशासक सेटिंग्ज',
+    pageSubtitle: 'मोरया सिक्युरिटी सर्व्हिसेसचे अधिकृत प्रशासक तपशील व सुरक्षा सेटिंग्ज व्यवस्थापित करा',
+    profileHeading: 'अधिकृत प्रशासक माहिती',
+    adminNameLabel: 'प्रशासकाचे नाव',
+    adminMobileLabel: 'नोंदणीकृत मोबाईल',
+    accountRoleLabel: 'प्रशासक भूमिका',
+    roleValue: 'एकमेव अधिकृत प्रशासक (ADMIN)',
+    singleAdminNotice: 'मोरया सिक्युरिटी सर्व्हिसेसमध्ये केवळ एकच अधिकृत प्रशासकीय लॉगिन आहे. ईमेल बदलण्यासाठी सध्याचा पासवर्ड तपासणे आणि नवीन ईमेलवर पाठवलेल्या लिंकद्वारे पडताळणी करणे आवश्यक आहे.',
+    changeEmailHeading: 'ईमेल पत्ता बदला',
+    changeEmailDesc: 'नवीन ईमेल पत्ता आणि सध्याचा पासवर्ड प्रविष्ट करा. नवीन ईमेलवर पाठवलेल्या पडताळणी लिंकवर क्लिक करेपर्यंत तुमचा सध्याचा ईमेल सक्रिय राहील.',
+    currentEmailLabel: 'सध्याचा नोंदणीकृत प्रशासक ईमेल',
+    newEmailLabel: 'नवीन ईमेल पत्ता',
+    newEmailPlaceholder: 'नवीन ईमेल पत्ता टाका',
+    confirmNewEmailLabel: 'नवीन ईमेल पत्त्याची पुष्टी करा',
+    confirmNewEmailPlaceholder: 'नवीन ईमेल पत्ता पुन्हा टाका',
+    currentPasswordLabel: 'सध्याचा पासवर्ड',
+    currentPasswordPlaceholder: 'सध्याचा प्रशासक पासवर्ड टाका',
+    sendVerificationBtn: 'पडताळणी ईमेल पाठवा',
+    sendingVerificationBtn: 'पडताळणी ईमेल पाठवत आहे...',
+    pendingTitle: 'ईमेल पडताळणी प्रलंबित आहे',
+    pendingDesc: '{{email}} या पत्त्यावर पडताळणी लिंक पाठवली आहे. कृपया तुमचा ईमेल इनबॉक्स तपासा आणि बदल पूर्ण करण्यासाठी लिंकवर क्लिक करा.',
+    pendingNoChangeNote: 'पडताळणी पूर्ण होईपर्यंत तुमचा सध्याचा प्रशासक ईमेल बदलला जाणार नाही.',
+    expiresAtLabel: 'लिंकची अंतिम मुदत:',
+    checkStatusBtn: 'पडताळणी स्थिती तपासा',
+    checkingStatusBtn: 'तपासत आहे...',
+    cancelPendingBtn: 'प्रलंबित विनंती रद्द करा',
+    cancellingBtn: 'रद्द करत आहे...',
+    smtpNotConfiguredWarning: 'सर्व्हरवर SMTP ईमेल सेवा कॉन्फिगर केलेली नाही. पडताळणी ईमेल पाठवण्यासाठी server/.env (किंवा Render Environment Variables) मध्ये SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS आणि EMAIL_FROM सेट करणे आवश्यक आहे.',
+    smtpMissingVarsLabel: 'कमतरता असलेले सर्व्हर व्हेरिएबल्स: {{fields}}',
+    statusVerifiedLabel: 'पडताळलेले व सक्रिय',
+    statusPendingLabel: 'पडताळणी प्रलंबित',
+    loadingStatus: 'प्रशासक सेटिंग्ज लोड होत आहेत...',
+    refreshSuccessStillPending: '{{email}} साठी पडताळणी अद्याप प्रलंबित आहे.',
+    refreshSuccessUpdated: 'तुमचा ईमेल पत्ता यशस्वीरित्या पडताळला गेला असून अद्ययावत झाला आहे!',
+    errors: {
+      MISSING_FIELDS: 'कृपया नवीन ईमेल, ईमेल पुष्टी आणि सध्याचा पासवर्ड भरा.',
+      INVALID_EMAIL: 'कृपया वैध ईमेल पत्ता प्रविष्ट करा.',
+      EMAIL_MISMATCH: 'नवीन ईमेल पत्ता आणि पुष्टी ईमेल पत्ता जुळत नाहीत.',
+      SAME_AS_CURRENT_EMAIL: 'नवीन ईमेल पत्ता तुमच्या सध्याच्या ईमेलपेक्षा वेगळा असणे आवश्यक आहे.',
+      INVALID_PASSWORD: 'सध्याचा पासवर्ड चुकीचा आहे.',
+      EMAIL_ALREADY_EXISTS: 'हा ईमेल पत्ता आधीच दुसऱ्या खात्यासाठी नोंदणीकृत आहे.',
+      EMAIL_NOT_CONFIGURED: 'सर्व्हरवर ईमेल सेवा (SMTP) कॉन्फिगर केलेली नाही. कृपया बॅकएंडवर SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS आणि EMAIL_FROM सेट करा.',
+      SMTP_AUTH_FAILED: 'SMTP प्रमाणीकरण (Authentication) अयशस्वी झाले. कृपया SMTP_USER आणि Gmail App Password (SMTP_PASS) तपासा.',
+      SMTP_CONNECTION_FAILED: 'SMTP मेल सर्व्हरशी संपर्क होऊ शकला नाही. कृपया SMTP_HOST, SMTP_PORT आणि SMTP_SECURE सेटिंग्ज तपासा.',
+      EMAIL_DELIVERY_FAILED: 'पडताळणी ईमेल पाठवण्यात अडचण आली. कृपया प्राप्तकर्ता ईमेल पत्ता व SMTP सेटिंग्ज तपासून पुन्हा प्रयत्न करा.',
+      RATE_LIMIT_EXCEEDED: 'बऱ्याच वेळा प्रयत्न केला गेला आहे. कृपया काही मिनिटे थांबून पुन्हा प्रयत्न करा.',
+      FORBIDDEN: 'हे कार्य फक्त अधिकृत प्रशासकीय खात्यासाठी मर्यादित आहे.',
+      SERVER_ERROR: 'अनपेक्षित त्रुटी आली. कृपया पुन्हा प्रयत्न करा.'
+    },
+    success: {
+      VERIFICATION_EMAIL_SENT: '{{email}} या पत्त्यावर पडताळणी ईमेल पाठवला आहे. नवीन लॉगिन ईमेल सक्रिय करण्यासाठी कृपया ईमेलमधील लिंकवर क्लिक करा.',
+      PENDING_REQUEST_CANCELLED: 'प्रलंबित ईमेल बदल विनंती रद्द केली आहे.'
+    }
+  },
+  verifyAdminEmail: {
+    title: 'प्रशासक ईमेल पडताळणी',
+    subtitle: 'मोरया सिक्युरिटी सर्व्हिसेस • खाते सुरक्षा पडताळणी',
+    verifyingHeading: 'ईमेल बदलाची पडताळणी होत आहे...',
+    verifyingDesc: 'कृपया थांबा, तुमच्या सुरक्षितता टोकनची पडताळणी करून प्रशासकीय खाते अद्ययावत केले जात आहे.',
+    successHeading: 'ईमेल पत्ता यशस्वीरित्या बदलला',
+    successDesc: 'तुमचा नवीन प्रशासक ईमेल पत्ता पडताळला गेला असून सुरक्षितपणे नोंदवला गेला आहे. कृपया पुढील सर्व प्रशासक लॉगिनसाठी नवीन ईमेल वापरा (जुना ईमेल लॉगिनसाठी वैध राहणार नाही).',
+    errorHeading: 'पडताळणी पूर्ण होऊ शकली नाही',
+    missingToken: 'लिंकमध्ये पडताळणी टोकन आढळले नाही.',
+    goToLoginBtn: 'प्रशासक लॉगिनवर जा',
+    goToSettingsBtn: 'प्रशासक सेटिंग्जकडे जा',
+    returnHomeBtn: 'मुख्यपृष्ठावर परत जा',
+    errors: {
+      INVALID_TOKEN: 'ही पडताळणी लिंक अवैध किंवा सदोष आहे.',
+      TOKEN_ALREADY_USED: 'ही पडताळणी लिंक आधीच वापरली गेली आहे.',
+      TOKEN_CANCELLED: 'ही ईमेल बदल विनंती रद्द केली गेली आहे किंवा नवीन विनंतीने बदलली आहे.',
+      TOKEN_EXPIRED: 'या पडताळणी लिंकची मुदत संपली आहे. कृपया प्रशासक सेटिंग्जमधून नवीन विनंती पाठवा.',
+      EMAIL_ALREADY_EXISTS: 'हा ईमेल पत्ता आधीच दुसऱ्या खात्याशी जोडलेला आहे.',
+      FORBIDDEN: 'या खात्यासाठी परवानगी नाकारली आहे.',
+      RATE_LIMIT_EXCEEDED: 'अधिक वेळा प्रयत्न झाला आहे. कृपया नंतर पुन्हा प्रयत्न करा.',
+      SERVER_ERROR: 'सध्या ईमेल पडताळणी होऊ शकली नाही. कृपया पुन्हा प्रयत्न करा.'
+    }
   }
 });
 

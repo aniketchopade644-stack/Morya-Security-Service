@@ -72,7 +72,7 @@ const AdminLogin = () => {
               required
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
-              placeholder="e.g. admin@moryasecurity.in"
+              placeholder={isMarathi ? 'प्रशासक ईमेल किंवा मोबाईल क्रमांक टाका' : 'Enter admin email or mobile'}
               className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#E2E8F0] text-[#263445] focus:outline-none focus:ring-2 focus:ring-[#142B4A] text-sm"
             />
           </div>

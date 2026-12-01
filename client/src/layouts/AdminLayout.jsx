@@ -3,7 +3,7 @@ import { Outlet, NavLink, useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 import NotificationBell from '../components/NotificationBell';
-import { LayoutDashboard, FileText, CreditCard, Users, Bell, LogOut, Layers, ExternalLink, Shield, Globe } from 'lucide-react';
+import { LayoutDashboard, FileText, CreditCard, Users, Bell, LogOut, Layers, ExternalLink, Shield, Globe, Settings } from 'lucide-react';
 
 const AdminLayout = () => {
   const { user, logout } = useAuth();
@@ -31,6 +31,7 @@ const AdminLayout = () => {
     { name: t('nav.services'),          path: '/admin/services',  icon: Layers },
     { name: t('common.users'),          path: '/admin/users',     icon: Users },
     { name: t('dashboard.notifications'), path: '/admin/notifications', icon: Bell },
+    { name: t('common.accountSettings'), path: '/admin/settings',  icon: Settings },
   ];
 
   return (
@@ -106,7 +107,7 @@ const AdminLayout = () => {
         <header className="sticky top-0 z-30 bg-white border-b border-[#E2E8F0] px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-2xs">
           <div className="flex items-center space-x-2">
             <span className="font-bold text-[#142B4A] text-xs sm:text-sm">
-              {isMarathi ? 'प्रशासकीय नियंत्रण कक्ष' : 'Admin Command Center'}
+              {t('common.adminCommandCenter')}
             </span>
           </div>
 
