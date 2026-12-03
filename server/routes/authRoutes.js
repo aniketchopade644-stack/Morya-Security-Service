@@ -187,6 +187,12 @@ router.post('/admin-login', async (req, res) => {
     }
 
     const isMatch = await user.matchPassword(password);
+    console.log('ADMIN LOGIN CHECK:', {
+      userFound: !!user,
+      email: user?.email,
+      passwordMatched: isMatch,
+      role: user?.role
+    });
     if (!isMatch) {
       return res.status(401).json({
         success: false,
