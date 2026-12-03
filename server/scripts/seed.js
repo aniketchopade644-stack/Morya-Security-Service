@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const User = require('../models/User');
 const Service = require('../models/Service');
 const { Counter } = require('../models/Counter');
+const { ensureDesignatedAdmin } = require('../utils/ensureDesignatedAdmin');
 
 const defaultServices = [
   {
@@ -60,37 +61,9 @@ const seedDatabase = async () => {
 
     console.log('Seeding initial data...');
 
-    // 1. Seed or Verify single authorized ADMIN
-    const adminEmail = (process.env.ADMIN_EMAIL || 'aniketchopade644@gmail.com').toLowerCase().trim();
-    const adminMobile = (process.env.ADMIN_MOBILE || '8766895605').trim();
-    const adminPassword = process.env.ADMIN_PASSWORD || 'MoryaAdmin@2026';
-    const adminName = process.env.ADMIN_NAME || 'Prof. Ajay Kadam (Founder)';
-
-    let adminUser = await User.findOne({ role: 'ADMIN' });
-    if (!adminUser) {
-      // Check if user with that email already exists
-      let existingByEmail = await User.findOne({ email: adminEmail });
-      if (existingByEmail) {
-        existingByEmail.role = 'ADMIN';
-        existingByEmail.name = adminName;
-        existingByEmail.password = adminPassword;
-        existingByEmail.mobile = adminMobile;
-        await existingByEmail.save();
-        console.log(`✓ Existing user updated to ADMIN: ${adminEmail}`);
-      } else {
-        adminUser = await User.create({
-          name: adminName,
-          email: adminEmail,
-          mobile: adminMobile,
-          password: adminPassword,
-          role: 'ADMIN',
-          address: 'Ropale, Tal. Pandharpur, Dist. Solapur, Maharashtra'
-        });
-        console.log(`✓ New single authorized ADMIN created: ${adminEmail}`);
-      }
-    } else {
-      console.log(`✓ Authorized ADMIN account already present: ${adminUser.email}`);
-    }
+    // 1. Seed or Verify single authorized ADMIN via trusted env vars
+    const adminResult = await ensureDesignatedAdmin({ createIfMissing: true });
+    console.log(`✓ Single authorized ADMIN status: ${adminResult.status}`);
 
     // 2. Seed Default Services
     for (const s of defaultServices) {

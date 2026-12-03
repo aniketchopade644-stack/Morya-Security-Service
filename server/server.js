@@ -5,6 +5,7 @@ const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
 const connectDB = require('./config/db');
 const { getEmailConfigStatus } = require('./utils/email');
+const { ensureDesignatedAdmin } = require('./utils/ensureDesignatedAdmin');
 
 // Import routes
 const authRoutes = require('./routes/authRoutes');
@@ -19,8 +20,21 @@ const notificationRoutes = require('./routes/notificationRoutes');
 
 const app = express();
 
-// Connect to MongoDB
-connectDB();
+// Connect to MongoDB and verify single designated Admin role consistency
+connectDB()
+  .then(async () => {
+    try {
+      const result = await ensureDesignatedAdmin();
+      if (result.status !== 'SKIPPED_NO_ENV') {
+        console.log(`🛡️  Admin authorization check: ${result.status}`);
+      }
+    } catch (adminErr) {
+      console.error('Admin authorization check failed:', adminErr.message);
+    }
+  })
+  .catch((err) => {
+    console.error('Database startup error:', err.message);
+  });
 
 // Middleware
 app.use(cors({

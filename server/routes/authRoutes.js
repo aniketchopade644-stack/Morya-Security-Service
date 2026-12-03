@@ -101,7 +101,7 @@ router.post('/login', async (req, res) => {
     const identifier = req.body.identifier || req.body.email || req.body.mobile;
     const password = req.body.password;
 
-    if (!identifier || !password) {
+    if (typeof identifier !== 'string' || typeof password !== 'string' || !identifier.trim() || !password) {
       return res.status(400).json({
         success: false,
         message: 'Please provide email/mobile and password.'
@@ -164,7 +164,7 @@ router.post('/admin-login', async (req, res) => {
     const identifier = req.body.identifier || req.body.email || req.body.mobile;
     const password = req.body.password;
 
-    if (!identifier || !password) {
+    if (typeof identifier !== 'string' || typeof password !== 'string' || !identifier.trim() || !password) {
       return res.status(400).json({
         success: false,
         message: 'Please provide admin email/mobile and password.'
@@ -187,12 +187,6 @@ router.post('/admin-login', async (req, res) => {
     }
 
     const isMatch = await user.matchPassword(password);
-    console.log('ADMIN LOGIN CHECK:', {
-      userFound: !!user,
-      email: user?.email,
-      passwordMatched: isMatch,
-      role: user?.role
-    });
     if (!isMatch) {
       return res.status(401).json({
         success: false,
